@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SpendWise AI - Bank-Grade Security</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#14b8a6", // Electric Teal
+                        "background-light": "#f8fafc",
+                        "background-dark": "#0f172a",
+                        "card-light": "#ffffff",
+                        "card-dark": "#1e293b",
+                        "text-light": "#334155",
+                        "text-dark": "#e2e8f0",
+                        "accent-glow": "rgba(20, 184, 166, 0.5)",
+                    },
+                    fontFamily: {
+                        display: ["Inter", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "1rem",
+                        "xl": "1.5rem",
+                    },
+                    boxShadow: {
+                        'neon': '0 0 20px -5px rgba(20, 184, 166, 0.4)',
+                        'neon-strong': '0 0 30px -5px rgba(20, 184, 166, 0.6)',
+                    }
+                },
+            },
+        };
+    </script>
+<style>@keyframes pulse-glow {
+            0%, 100% { opacity: 0.6; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.05); }
+        }
+        .animate-glow {
+            animation: pulse-glow 3s infinite ease-in-out;
+        }
+        .mesh-gradient {
+            background: radial-gradient(circle at 50% 50%, rgba(20, 184, 166, 0.15) 0%, rgba(15, 23, 42, 0) 70%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/></head>
+<body class="bg-background-light dark:bg-background-dark font-display h-screen flex flex-col items-center justify-between antialiased transition-colors duration-300 overflow-hidden relative">
+<div class="w-full h-12 flex justify-between items-center px-6 pt-2 z-20">
+<span class="text-xs font-semibold text-text-light dark:text-text-dark">9:41</span>
+<div class="flex gap-1.5">
+<div class="w-4 h-4 rounded-full bg-text-light dark:bg-text-dark opacity-20"></div>
+<div class="w-4 h-4 rounded-full bg-text-light dark:bg-text-dark opacity-20"></div>
+<div class="w-6 h-4 rounded-sm border border-text-light dark:border-text-dark opacity-40"></div>
+</div>
+</div>
+<div class="absolute inset-0 z-0 pointer-events-none overflow-hidden"><div class="absolute -top-20 -right-20 w-96 h-96 bg-primary/20 rounded-full blur-[100px]"></div><div class="absolute top-1/3 -left-20 w-80 h-80 bg-blue-500/20 rounded-full blur-[100px]"></div><div class="absolute bottom-0 right-0 w-64 h-64 bg-teal-500/10 rounded-full blur-[80px]"></div></div>
+<main class="flex-1 flex flex-col items-center justify-center px-6 w-full max-w-md relative z-10 pb-10">
+<div class="relative w-72 h-72 mb-10 flex items-center justify-center"><div class="absolute w-full h-full rounded-full border border-primary/10 animate-[spin_20s_linear_infinite]"></div><div class="absolute w-[85%] h-[85%] rounded-full border border-dashed border-primary/20 animate-[spin_15s_linear_infinite_reverse]"></div><div class="relative z-10 animate-glow"><div class="w-36 h-44 bg-white/10 dark:bg-white/5 backdrop-blur-xl border border-white/20 rounded-[3rem] shadow-2xl flex items-center justify-center relative overflow-hidden"><div class="absolute inset-0 bg-gradient-to-br from-primary/20 to-transparent"></div><span class="material-symbols-outlined text-6xl text-primary drop-shadow-[0_0_15px_rgba(20,184,166,0.5)]">fingerprint</span><div class="absolute top-0 left-0 right-0 h-[2px] bg-primary shadow-[0_0_15px_#14b8a6] animate-[scan_3s_ease-in-out_infinite]"></div><style>@keyframes scan { 0% { top: 0%; opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { top: 100%; opacity: 0; } }</style></div><div class="absolute -top-2 -right-2 w-12 h-12 bg-white/20 dark:bg-slate-800/40 backdrop-blur-md rounded-2xl shadow-xl border border-white/30 flex items-center justify-center"><span class="material-symbols-outlined text-primary text-2xl">lock</span></div></div></div>
+<div class="text-center space-y-4">
+<h1 class="text-3xl font-bold text-gray-900 dark:text-white tracking-tight">
+                Bank-Grade <span class="text-primary">Security</span>
+</h1>
+<p class="text-gray-500 dark:text-gray-400 text-base leading-relaxed max-w-xs mx-auto">
+                Your financial data is encrypted with 256-bit SSL protection. We never sell your personal information to third parties.
+            </p>
+</div>
+<div class="flex flex-wrap justify-center gap-3 mt-8"><div class="flex items-center px-4 py-2 bg-white/40 dark:bg-white/5 backdrop-blur-md rounded-full border border-white/50 dark:border-white/10 shadow-sm"><span class="material-symbols-outlined text-green-500 text-lg mr-2">verified_user</span><span class="text-xs font-semibold text-slate-700 dark:text-slate-200">256-bit Encryption</span></div><div class="flex items-center px-4 py-2 bg-white/40 dark:bg-white/5 backdrop-blur-md rounded-full border border-white/50 dark:border-white/10 shadow-sm"><span class="material-symbols-outlined text-primary text-lg mr-2">faceid</span><span class="text-xs font-semibold text-slate-700 dark:text-slate-200">Biometric ID</span></div></div>
+</main>
+<footer class="w-full max-w-md px-6 pb-8 pt-4 z-20">
+<div class="flex justify-center space-x-2 mb-8">
+<div class="w-2 h-2 rounded-full bg-gray-300 dark:bg-gray-700 transition-colors"></div>
+<div class="w-2 h-2 rounded-full bg-gray-300 dark:bg-gray-700 transition-colors"></div>
+<div class="w-8 h-2 rounded-full bg-primary shadow-neon transition-all"></div>
+<div class="w-2 h-2 rounded-full bg-gray-300 dark:bg-gray-700 transition-colors"></div>
+</div>
+<div class="space-y-4">
+<button class="w-full py-4 bg-primary/20 hover:bg-primary/30 active:bg-primary/40 backdrop-blur-md text-primary dark:text-teal-300 font-bold rounded-2xl border border-primary/30 shadow-xl shadow-primary/10 transition-all duration-300 flex items-center justify-center group">Enable Secure Access <span class="material-symbols-outlined ml-2 text-xl group-hover:translate-x-1 transition-transform">arrow_forward</span></button>
+<button class="w-full py-3 text-sm font-medium text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200 transition-colors">
+                Skip for now
+            </button>
+</div>
+</footer>
+</body></html>

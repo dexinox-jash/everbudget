@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/logo.png" />
+    
+    <!-- Mobile viewport with notch support -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    
+    <!-- PWA manifest -->
+    <link rel="manifest" href="/manifest.json" />
+    
+    <!-- Theme color for browser chrome -->
+    <meta name="theme-color" content="#0A0A0A" />
+    <meta name="background-color" content="#0A0A0A" />
+    
+    <!-- ============================================
+         SECURITY HEADERS
+         ============================================ -->
+    
+    <!-- Content Security Policy (CSP)
+         Restricts sources of content to prevent XSS and data injection attacks -->
+    <meta http-equiv="Content-Security-Policy" content="
+      default-src 'self';
+      script-src 'self' 'unsafe-inline' https://apis.google.com https://*.googleapis.com;
+      style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
+      font-src 'self' https://fonts.gstatic.com;
+      connect-src 'self' 
+        https://firestore.googleapis.com 
+        https://*.googleapis.com
+        https://identitytoolkit.googleapis.com
+        https://securetoken.googleapis.com
+        https://*.supabase.co
+        https://*.firebaseapp.com;
+      img-src 'self' data: https: blob:;
+      frame-src https://everbudget-85930.firebaseapp.com https://accounts.google.com;
+      base-uri 'self';
+      form-action 'self';
+      upgrade-insecure-requests;
+    ">
+    
+    <!-- X-Frame-Options: Prevent clickjacking attacks -->
+    <meta http-equiv="X-Frame-Options" content="DENY">
+    
+    <!-- X-Content-Type-Options: Prevent MIME type sniffing -->
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    
+    <!-- X-XSS-Protection: Enable browser XSS filter (legacy but still useful) -->
+    <meta http-equiv="X-XSS-Protection" content="1; mode=block">
+    
+    <!-- Referrer-Policy: Control referrer information leakage -->
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    
+    <!-- Permissions-Policy: Restrict browser features -->
+    <meta http-equiv="Permissions-Policy" content="
+      camera=(),
+      microphone=(),
+      geolocation=(),
+      payment=(),
+      usb=(),
+      magnetometer=(),
+      gyroscope=(),
+      accelerometer=()
+    ">
+    
+    <!-- ============================================
+         iOS PWA SUPPORT
+         ============================================ -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="EverBudget" />
+    <link rel="apple-touch-icon" href="/icon-192.png" />
+    
+    <!-- Description -->
+    <meta name="description" content="EverBudget AI - Smart budget tracking with AI-powered insights" />
+    
+    <!-- Preconnect for performance (with security) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <title>EverBudget AI</title>
+    <style>
+      body {
+        background: #0A0A0A;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,17 @@
+# Root artifacts
+node_modules/
+*.log
+
+# Screenshots & test artifacts
+*.png
+*.pdf
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Sensitive
+*.keystore
+*.jks
+.env
+.env.*

@@ -1,0 +1,1500 @@
+/**
+ * ============================================================================
+ * Everbudget Mobile Animation System
+ * ============================================================================
+ * Comprehensive CSS animations optimized for mobile interactions.
+ * Uses hardware-accelerated transforms and opacity for 60fps performance.
+ * ============================================================================
+ */
+
+/* ==========================================================================
+   1. PAGE TRANSITIONS
+   ========================================================================== */
+
+/* Slide in from right - Navigation forward */
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* Slide out to left - Navigation back */
+@keyframes slideOutLeft {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(-30%);
+    opacity: 0;
+  }
+}
+
+/* Slide in from left - Navigation back (reverse) */
+@keyframes slideInLeft {
+  from {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* Slide out to right - Navigation forward (reverse) */
+@keyframes slideOutRight {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(30%);
+    opacity: 0;
+  }
+}
+
+/* Fade in for modal overlays */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Fade out for modal overlays */
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* Page transition utility classes */
+.animate-slide-in-right {
+  animation: slideInRight 300ms cubic-bezier(0.0, 0.0, 0.2, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.animate-slide-out-left {
+  animation: slideOutLeft 300ms cubic-bezier(0.4, 0.0, 1, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.animate-slide-in-left {
+  animation: slideInLeft 300ms cubic-bezier(0.0, 0.0, 0.2, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.animate-slide-out-right {
+  animation: slideOutRight 300ms cubic-bezier(0.4, 0.0, 1, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.animate-fade-in {
+  animation: fadeIn 300ms ease-out forwards;
+  will-change: opacity;
+}
+
+.animate-fade-out {
+  animation: fadeOut 300ms ease-out forwards;
+  will-change: opacity;
+}
+
+/* Page transition container */
+.page-transition-container {
+  position: relative;
+  overflow: hidden;
+}
+
+.page-transition-enter {
+  position: absolute;
+  inset: 0;
+  animation: slideInRight 300ms cubic-bezier(0.0, 0.0, 0.2, 1) forwards;
+}
+
+.page-transition-exit {
+  position: absolute;
+  inset: 0;
+  animation: slideOutLeft 300ms cubic-bezier(0.4, 0.0, 1, 1) forwards;
+}
+
+/* ==========================================================================
+   2. TOUCH FEEDBACK
+   ========================================================================== */
+
+/* Scale down on press */
+@keyframes touchDown {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(0.95);
+  }
+}
+
+/* Scale up on release */
+@keyframes touchUp {
+  from {
+    transform: scale(0.95);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+/* Touch feedback utility classes */
+.touch-feedback {
+  transition: transform 100ms ease-out;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.touch-feedback:active {
+  transform: scale(0.95);
+}
+
+.touch-feedback-press {
+  animation: touchDown 100ms ease-out forwards;
+}
+
+.touch-feedback-release {
+  animation: touchUp 100ms ease-out forwards;
+}
+
+/* Material design-style ripple container */
+.ripple-container {
+  position: relative;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  background-color: currentColor;
+  opacity: 0.3;
+  transform: scale(0);
+  animation: rippleEffect 600ms ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes rippleEffect {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+/* ==========================================================================
+   3. BUTTON ANIMATIONS
+   ========================================================================== */
+
+/* Ripple animation keyframes */
+@keyframes ripple {
+  0% {
+    transform: scale(0);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+/* Loading spinner rotation */
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Button pulse for attention */
+@keyframes buttonPulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+/* Success checkmark draw animation */
+@keyframes checkmarkDraw {
+  0% {
+    stroke-dashoffset: 50;
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+/* Checkmark pop animation */
+@keyframes checkmarkPop {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Button bounce for success state */
+@keyframes buttonBounce {
+  0%, 100% {
+    transform: scale(1);
+  }
+  30% {
+    transform: scale(0.9);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  70% {
+    transform: scale(0.95);
+  }
+}
+
+/* Button utility classes */
+.btn-ripple {
+  position: relative;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn-ripple::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, rgba(255,255,255,0.4) 0%, transparent 70%);
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  opacity: 0;
+  transition: transform 0s, opacity 0.3s;
+}
+
+.btn-ripple:active::after {
+  transform: translate(-50%, -50%) scale(2);
+  opacity: 1;
+  transition: transform 0.4s ease-out, opacity 0.2s ease-out;
+}
+
+.btn-loading {
+  pointer-events: none;
+}
+
+.btn-loading::before {
+  content: '';
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  margin-right: 0.5em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  vertical-align: middle;
+}
+
+.btn-spinner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-spinner::after {
+  content: '';
+  width: 1.2em;
+  height: 1.2em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.btn-success {
+  animation: buttonBounce 500ms ease-out;
+}
+
+.btn-pulse {
+  animation: buttonPulse 2s ease-in-out infinite;
+}
+
+/* Checkmark SVG animation */
+.checkmark {
+  stroke-dasharray: 50;
+  stroke-dashoffset: 50;
+}
+
+.checkmark.animate {
+  animation: checkmarkDraw 400ms ease-out forwards;
+}
+
+.checkmark-pop {
+  transform: scale(0);
+  opacity: 0;
+}
+
+.checkmark-pop.animate {
+  animation: checkmarkPop 400ms cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+/* ==========================================================================
+   4. CARD ANIMATIONS
+   ========================================================================== */
+
+/* Staggered card entrance - fade + slide up */
+@keyframes cardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Card exit animation */
+@keyframes cardExit {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-20px) scale(0.95);
+  }
+}
+
+/* Hover/Touch lift effect */
+@keyframes cardLift {
+  from {
+    transform: translateY(0);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  }
+  to {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  }
+}
+
+/* Card press effect */
+@keyframes cardPress {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(0.98);
+  }
+}
+
+/* Delete swipe animation */
+@keyframes swipeDelete {
+  to {
+    transform: translateX(-100%);
+    opacity: 0;
+    height: 0;
+    margin: 0;
+    padding: 0;
+  }
+}
+
+/* Swipe reveal for actions */
+@keyframes swipeReveal {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-80px);
+  }
+}
+
+/* Card utility classes */
+.card {
+  transition: transform 200ms ease-out, box-shadow 200ms ease-out;
+  will-change: transform, box-shadow;
+}
+
+.card-hover:hover,
+.card-hover:active {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.card-press:active {
+  transform: scale(0.98);
+}
+
+.animate-card-enter {
+  animation: cardEnter 400ms cubic-bezier(0.0, 0.0, 0.2, 1) forwards;
+  animation-fill-mode: both;
+  will-change: transform, opacity;
+}
+
+.animate-card-exit {
+  animation: cardExit 300ms ease-out forwards;
+  animation-fill-mode: both;
+}
+
+.animate-swipe-delete {
+  animation: swipeDelete 300ms ease-out forwards;
+  animation-fill-mode: both;
+}
+
+.animate-swipe-reveal {
+  animation: swipeReveal 200ms ease-out forwards;
+}
+
+/* Stagger delays for card lists */
+.stagger-1 { animation-delay: 50ms; }
+.stagger-2 { animation-delay: 100ms; }
+.stagger-3 { animation-delay: 150ms; }
+.stagger-4 { animation-delay: 200ms; }
+.stagger-5 { animation-delay: 250ms; }
+.stagger-6 { animation-delay: 300ms; }
+.stagger-7 { animation-delay: 350ms; }
+.stagger-8 { animation-delay: 400ms; }
+.stagger-9 { animation-delay: 450ms; }
+.stagger-10 { animation-delay: 500ms; }
+
+/* Card list container */
+.card-list > *:nth-child(1) { animation-delay: 50ms; }
+.card-list > *:nth-child(2) { animation-delay: 100ms; }
+.card-list > *:nth-child(3) { animation-delay: 150ms; }
+.card-list > *:nth-child(4) { animation-delay: 200ms; }
+.card-list > *:nth-child(5) { animation-delay: 250ms; }
+.card-list > *:nth-child(6) { animation-delay: 300ms; }
+.card-list > *:nth-child(7) { animation-delay: 350ms; }
+.card-list > *:nth-child(8) { animation-delay: 400ms; }
+.card-list > *:nth-child(9) { animation-delay: 450ms; }
+.card-list > *:nth-child(10) { animation-delay: 500ms; }
+
+/* Flip card animation */
+@keyframes cardFlipFront {
+  from {
+    transform: rotateY(0deg);
+  }
+  to {
+    transform: rotateY(180deg);
+  }
+}
+
+@keyframes cardFlipBack {
+  from {
+    transform: rotateY(-180deg);
+  }
+  to {
+    transform: rotateY(0deg);
+  }
+}
+
+.flip-card {
+  perspective: 1000px;
+}
+
+.flip-card-inner {
+  transition: transform 600ms;
+  transform-style: preserve-3d;
+}
+
+.flip-card.flipped .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-card-front,
+.flip-card-back {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flip-card-back {
+  transform: rotateY(180deg);
+}
+
+/* ==========================================================================
+   5. SCROLL ANIMATIONS
+   ========================================================================== */
+
+/* Pull to refresh - spinner rotation */
+@keyframes ptrRotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Pull to refresh - arrow bounce */
+@keyframes ptrBounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+/* Pull to refresh - release animation */
+@keyframes ptrRelease {
+  0% {
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    transform: scale(1.2) rotate(180deg);
+  }
+  100% {
+    transform: scale(1) rotate(180deg);
+  }
+}
+
+/* Infinite scroll loading dots */
+@keyframes loadingDots {
+  0%, 80%, 100% {
+    transform: scale(0);
+    opacity: 0.5;
+  }
+  40% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Scroll indicator fade */
+@keyframes scrollIndicator {
+  0% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+/* Parallax scroll effect */
+@keyframes parallax {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-50px);
+  }
+}
+
+/* Scroll utility classes */
+.ptr-spinner {
+  animation: ptrRotate 1s linear infinite;
+}
+
+.ptr-arrow {
+  animation: ptrBounce 1s ease-in-out infinite;
+}
+
+.ptr-released .ptr-arrow {
+  animation: ptrRelease 300ms ease-out forwards;
+}
+
+.loading-dots {
+  display: flex;
+  gap: 4px;
+}
+
+.loading-dots span {
+  width: 8px;
+  height: 8px;
+  background-color: currentColor;
+  border-radius: 50%;
+  animation: loadingDots 1.4s ease-in-out infinite both;
+}
+
+.loading-dots span:nth-child(1) { animation-delay: -0.32s; }
+.loading-dots span:nth-child(2) { animation-delay: -0.16s; }
+.loading-dots span:nth-child(3) { animation-delay: 0s; }
+
+.scroll-indicator {
+  animation: scrollIndicator 1.5s ease-in-out infinite;
+}
+
+/* Scroll snap container */
+.scroll-snap-x {
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+}
+
+.scroll-snap-y {
+  scroll-snap-type: y mandatory;
+  -webkit-overflow-scrolling: touch;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+}
+
+.scroll-snap-center {
+  scroll-snap-align: center;
+}
+
+.scroll-snap-start {
+  scroll-snap-align: start;
+}
+
+.scroll-snap-end {
+  scroll-snap-align: end;
+}
+
+/* Hide scrollbar but keep functionality */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Pull to refresh container */
+.ptr-container {
+  position: relative;
+  overflow: hidden;
+}
+
+.ptr-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  transform: translateY(-100%);
+  transition: transform 200ms ease-out;
+}
+
+.ptr-pulling .ptr-indicator {
+  transform: translateY(0);
+}
+
+.ptr-refreshing .ptr-indicator {
+  transform: translateY(0);
+}
+
+/* Infinite scroll sentinel */
+.infinite-scroll-sentinel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  transition: opacity 200ms;
+}
+
+.infinite-scroll-sentinel.visible {
+  opacity: 1;
+}
+
+/* ==========================================================================
+   6. MODAL/SHEET ANIMATIONS
+   ========================================================================== */
+
+/* Slide up from bottom */
+@keyframes sheetSlideUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* Slide down to bottom */
+@keyframes sheetSlideDown {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(100%);
+  }
+}
+
+/* Backdrop fade in */
+@keyframes backdropFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Backdrop fade out */
+@keyframes backdropFadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* Modal content scale */
+@keyframes modalScaleIn {
+  from {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes modalScaleOut {
+  from {
+    transform: scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+}
+
+/* Bottom sheet bounce */
+@keyframes sheetBounce {
+  0% {
+    transform: translateY(100%);
+  }
+  70% {
+    transform: translateY(-10px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+/* Sheet handle pulse */
+@keyframes handlePulse {
+  0%, 100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Modal/Sheet utility classes */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 300ms ease-out, visibility 300ms ease-out;
+}
+
+.modal-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-overlay.entering {
+  animation: backdropFadeIn 300ms ease-out forwards;
+}
+
+.modal-overlay.exiting {
+  animation: backdropFadeOut 300ms ease-out forwards;
+}
+
+.modal-content {
+  transform: scale(0.9);
+  opacity: 0;
+  transition: transform 300ms cubic-bezier(0.0, 0.0, 0.2, 1), 
+              opacity 300ms ease-out;
+}
+
+.modal-overlay.active .modal-content {
+  transform: scale(1);
+  opacity: 1;
+}
+
+.animate-modal-in {
+  animation: modalScaleIn 300ms cubic-bezier(0.0, 0.0, 0.2, 1) forwards;
+}
+
+.animate-modal-out {
+  animation: modalScaleOut 300ms cubic-bezier(0.4, 0.0, 1, 1) forwards;
+}
+
+/* Bottom sheet styles */
+.sheet-container {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  max-height: 90vh;
+  transform: translateY(100%);
+  transition: transform 300ms cubic-bezier(0.0, 0.0, 0.2, 1);
+  border-radius: 16px 16px 0 0;
+}
+
+.sheet-container.active {
+  transform: translateY(0);
+}
+
+.sheet-container.bounce {
+  animation: sheetBounce 400ms cubic-bezier(0.0, 0.0, 0.2, 1) forwards;
+}
+
+.animate-sheet-up {
+  animation: sheetSlideUp 300ms cubic-bezier(0.0, 0.0, 0.2, 1) forwards;
+}
+
+.animate-sheet-down {
+  animation: sheetSlideDown 300ms cubic-bezier(0.4, 0.0, 1, 1) forwards;
+}
+
+.sheet-handle {
+  width: 40px;
+  height: 4px;
+  background-color: currentColor;
+  border-radius: 2px;
+  margin: 12px auto;
+  opacity: 0.5;
+}
+
+.sheet-handle.animate {
+  animation: handlePulse 2s ease-in-out infinite;
+}
+
+/* Backdrop styles */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+
+.animate-backdrop-in {
+  animation: backdropFadeIn 300ms ease-out forwards;
+}
+
+.animate-backdrop-out {
+  animation: backdropFadeOut 300ms ease-out forwards;
+}
+
+/* Full screen modal */
+.fullscreen-modal {
+  position: fixed;
+  inset: 0;
+  background-color: white;
+  transform: translateY(100%);
+  transition: transform 300ms cubic-bezier(0.0, 0.0, 0.2, 1);
+  z-index: 1000;
+}
+
+.fullscreen-modal.active {
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   7. MICRO-INTERACTIONS
+   ========================================================================== */
+
+/* Number count up animation */
+@keyframes countUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Number roll animation */
+@keyframes numberRoll {
+  0% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Progress bar fill */
+@keyframes progressFill {
+  from {
+    width: 0%;
+  }
+}
+
+/* Progress bar shimmer */
+@keyframes progressShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Progress bar pulse at end */
+@keyframes progressPulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+/* Checkmark draw animation */
+@keyframes checkmarkStroke {
+  0% {
+    stroke-dashoffset: 100;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Checkmark fill */
+@keyframes checkmarkFill {
+  0% {
+    fill-opacity: 0;
+  }
+  100% {
+    fill-opacity: 1;
+  }
+}
+
+/* Shake for error */
+@keyframes shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  10%, 30%, 50%, 70%, 90% {
+    transform: translateX(-5px);
+  }
+  20%, 40%, 60%, 80% {
+    transform: translateX(5px);
+  }
+}
+
+/* Pulse for attention */
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 0.8;
+  }
+}
+
+/* Badge bounce */
+@keyframes badgeBounce {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.3);
+  }
+}
+
+/* Micro-interaction utility classes */
+.animate-count-up {
+  animation: countUp 400ms ease-out forwards;
+}
+
+.number-roll {
+  display: inline-block;
+  overflow: hidden;
+}
+
+.number-roll span {
+  display: inline-block;
+  animation: numberRoll 400ms cubic-bezier(0.0, 0.0, 0.2, 1) forwards;
+}
+
+.progress-bar {
+  position: relative;
+  overflow: hidden;
+  background-color: rgba(0, 0, 0, 0.1);
+  border-radius: 9999px;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  border-radius: 9999px;
+  transition: width 500ms ease-out;
+}
+
+.progress-bar-fill.animate {
+  animation: progressFill 1s ease-out forwards;
+}
+
+.progress-bar-fill.shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--progress-color, #3b82f6) 0%,
+    rgba(255, 255, 255, 0.3) 50%,
+    var(--progress-color, #3b82f6) 100%
+  );
+  background-size: 200% 100%;
+  animation: progressFill 1s ease-out forwards,
+             progressShimmer 2s linear infinite;
+}
+
+.progress-bar-fill.complete {
+  animation: progressPulse 1s ease-in-out infinite;
+}
+
+/* Checkmark animations */
+.checkmark-svg {
+  width: 24px;
+  height: 24px;
+}
+
+.checkmark-path {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+}
+
+.checkmark-path.animate {
+  animation: checkmarkStroke 400ms ease-out forwards;
+}
+
+.checkmark-circle {
+  transform: scale(0);
+  transform-origin: center;
+}
+
+.checkmark-circle.animate {
+  animation: checkmarkPop 400ms cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+/* Error shake */
+.animate-shake {
+  animation: shake 500ms ease-in-out;
+}
+
+/* Attention pulse */
+.animate-pulse {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.animate-pulse-once {
+  animation: pulse 500ms ease-in-out;
+}
+
+/* Badge bounce */
+.animate-badge {
+  animation: badgeBounce 400ms cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Dot pulse for notifications */
+@keyframes dotPulse {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 10px rgba(239, 68, 68, 0);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+  }
+}
+
+.notification-dot {
+  animation: dotPulse 2s infinite;
+}
+
+/* Glow effect */
+@keyframes glow {
+  0%, 100% {
+    box-shadow: 0 0 5px var(--glow-color, #3b82f6),
+                0 0 10px var(--glow-color, #3b82f6),
+                0 0 15px var(--glow-color, #3b82f6);
+  }
+  50% {
+    box-shadow: 0 0 10px var(--glow-color, #3b82f6),
+                0 0 20px var(--glow-color, #3b82f6),
+                0 0 30px var(--glow-color, #3b82f6);
+  }
+}
+
+.animate-glow {
+  animation: glow 2s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   8. SPECIAL EFFECTS
+   ========================================================================== */
+
+/* Skeleton loading shimmer */
+@keyframes skeletonShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.06) 25%,
+    rgba(0, 0, 0, 0.1) 50%,
+    rgba(0, 0, 0, 0.06) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeletonShimmer 1.5s infinite;
+  border-radius: 4px;
+}
+
+/* Toast slide in */
+@keyframes toastSlideIn {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes toastSlideOut {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}
+
+.animate-toast-in {
+  animation: toastSlideIn 300ms cubic-bezier(0.0, 0.0, 0.2, 1) forwards;
+}
+
+.animate-toast-out {
+  animation: toastSlideOut 300ms cubic-bezier(0.4, 0.0, 1, 1) forwards;
+}
+
+/* Floating animation */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Heart beat animation */
+@keyframes heartbeat {
+  0%, 100% {
+    transform: scale(1);
+  }
+  14% {
+    transform: scale(1.3);
+  }
+  28% {
+    transform: scale(1);
+  }
+  42% {
+    transform: scale(1.3);
+  }
+  70% {
+    transform: scale(1);
+  }
+}
+
+.animate-heartbeat {
+  animation: heartbeat 1.3s ease-in-out;
+}
+
+/* Bounce in */
+@keyframes bounceIn {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  70% {
+    transform: scale(0.9);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-bounce-in {
+  animation: bounceIn 500ms cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+}
+
+/* Fade in up */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 400ms ease-out forwards;
+}
+
+/* Fade in scale */
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fade-in-scale {
+  animation: fadeInScale 300ms ease-out forwards;
+}
+
+/* ==========================================================================
+   9. UTILITY CLASSES
+   ========================================================================== */
+
+/* Animation fill modes */
+.fill-forwards {
+  animation-fill-mode: forwards;
+}
+
+.fill-backwards {
+  animation-fill-mode: backwards;
+}
+
+.fill-both {
+  animation-fill-mode: both;
+}
+
+/* Animation timing functions */
+.ease-linear {
+  animation-timing-function: linear;
+}
+
+.ease-in {
+  animation-timing-function: ease-in;
+}
+
+.ease-out {
+  animation-timing-function: ease-out;
+}
+
+.ease-in-out {
+  animation-timing-function: ease-in-out;
+}
+
+.ease-spring {
+  animation-timing-function: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.ease-material {
+  animation-timing-function: cubic-bezier(0.4, 0.0, 0.2, 1);
+}
+
+.ease-decelerate {
+  animation-timing-function: cubic-bezier(0.0, 0.0, 0.2, 1);
+}
+
+.ease-accelerate {
+  animation-timing-function: cubic-bezier(0.4, 0.0, 1, 1);
+}
+
+/* Animation durations */
+.duration-100 { animation-duration: 100ms; }
+.duration-150 { animation-duration: 150ms; }
+.duration-200 { animation-duration: 200ms; }
+.duration-300 { animation-duration: 300ms; }
+.duration-400 { animation-duration: 400ms; }
+.duration-500 { animation-duration: 500ms; }
+.duration-600 { animation-duration: 600ms; }
+.duration-700 { animation-duration: 700ms; }
+.duration-800 { animation-duration: 800ms; }
+.duration-1000 { animation-duration: 1000ms; }
+
+/* Animation delays */
+.delay-100 { animation-delay: 100ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-400 { animation-delay: 400ms; }
+.delay-500 { animation-delay: 500ms; }
+
+/* Animation direction */
+.direction-reverse {
+  animation-direction: reverse;
+}
+
+.direction-alternate {
+  animation-direction: alternate;
+}
+
+/* Animation iteration counts */
+.iteration-1 { animation-iteration-count: 1; }
+.iteration-2 { animation-iteration-count: 2; }
+.iteration-3 { animation-iteration-count: 3; }
+.iteration-infinite { animation-iteration-count: infinite; }
+
+/* Play state */
+.animate-paused {
+  animation-play-state: paused;
+}
+
+.animate-running {
+  animation-play-state: running;
+}
+
+/* Hardware acceleration */
+.gpu-accelerated {
+  transform: translateZ(0);
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  
+  .scroll-snap-x,
+  .scroll-snap-y {
+    scroll-behavior: auto;
+  }
+}
+
+/* ==========================================================================
+   10. INTERSECTION OBSERVER ANIMATIONS
+   ========================================================================== */
+
+/* Classes for scroll-triggered animations */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 400ms ease-out, transform 400ms ease-out;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-30px);
+  transition: opacity 400ms ease-out, transform 400ms ease-out;
+}
+
+.reveal-left.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.reveal-right {
+  opacity: 0;
+  transform: translateX(30px);
+  transition: opacity 400ms ease-out, transform 400ms ease-out;
+}
+
+.reveal-right.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.reveal-scale {
+  opacity: 0;
+  transform: scale(0.9);
+  transition: opacity 400ms ease-out, transform 400ms ease-out;
+}
+
+.reveal-scale.visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Stagger children on reveal */
+.reveal-children > * {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 400ms ease-out, transform 400ms ease-out;
+}
+
+.reveal-children.visible > *:nth-child(1) { transition-delay: 0ms; opacity: 1; transform: translateY(0); }
+.reveal-children.visible > *:nth-child(2) { transition-delay: 50ms; opacity: 1; transform: translateY(0); }
+.reveal-children.visible > *:nth-child(3) { transition-delay: 100ms; opacity: 1; transform: translateY(0); }
+.reveal-children.visible > *:nth-child(4) { transition-delay: 150ms; opacity: 1; transform: translateY(0); }
+.reveal-children.visible > *:nth-child(5) { transition-delay: 200ms; opacity: 1; transform: translateY(0); }
+.reveal-children.visible > *:nth-child(6) { transition-delay: 250ms; opacity: 1; transform: translateY(0); }
+.reveal-children.visible > *:nth-child(7) { transition-delay: 300ms; opacity: 1; transform: translateY(0); }
+.reveal-children.visible > *:nth-child(8) { transition-delay: 350ms; opacity: 1; transform: translateY(0); }
+.reveal-children.visible > *:nth-child(9) { transition-delay: 400ms; opacity: 1; transform: translateY(0); }
+.reveal-children.visible > *:nth-child(10) { transition-delay: 450ms; opacity: 1; transform: translateY(0); }

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SpendWise AI - Transaction Review</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#8B5CF6",
+                        "primary-dark": "#7C3AED",
+                        "accent-green": "#10B981",
+                        "background-light": "#F3F4F6",
+                        "background-dark": "#111827",
+                        "card-light": "rgba(255, 255, 255, 0.4)",
+                        "card-dark": "rgba(31, 41, 55, 0.4)",
+                        "glass-border-light": "rgba(255, 255, 255, 0.5)",
+                        "glass-border-dark": "rgba(255, 255, 255, 0.1)",
+                    },
+                    fontFamily: {
+                        display: ["Inter", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "1rem",
+                        "xl": "1.5rem",
+                    },
+                    boxShadow: {
+                        'glass-light': '0 8px 32px 0 rgba(31, 38, 135, 0.07)',
+                        'glass-dark': '0 8px 32px 0 rgba(0, 0, 0, 0.3)',
+                        'glow-green': '0 0 10px rgba(16, 185, 129, 0.5)',
+                    }
+                },
+            },
+        };
+    </script>
+<style>
+    .glass-panel {
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+    }
+    .glow-ring {
+        filter: drop-shadow(0 0 4px rgba(16, 185, 129, 0.6));
+    }
+    body {
+      min-height: max(884px, 100dvh);
+    }
+    .scrollbar-hide::-webkit-scrollbar {
+        display: none;
+    }
+    .scrollbar-hide {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+</style></head>
+<body class="bg-background-light dark:bg-background-dark font-display text-gray-800 dark:text-gray-100 min-h-screen flex justify-center items-center overflow-hidden transition-colors duration-300 selection:bg-primary selection:text-white">
+<div class="fixed top-0 left-0 w-full h-full overflow-hidden -z-10 pointer-events-none">
+<div class="absolute top-[-10%] left-[-10%] w-96 h-96 bg-primary/20 dark:bg-primary/30 rounded-full blur-3xl opacity-60"></div>
+<div class="absolute bottom-[10%] right-[-5%] w-80 h-80 bg-accent-green/20 dark:bg-accent-green/30 rounded-full blur-3xl opacity-50"></div>
+<div class="absolute top-[40%] left-[30%] w-64 h-64 bg-pink-400/20 dark:bg-pink-500/20 rounded-full blur-3xl opacity-40"></div>
+</div>
+<main class="w-full max-w-md h-screen max-h-[900px] bg-white/30 dark:bg-gray-900/30 glass-panel border border-glass-border-light dark:border-glass-border-dark sm:rounded-[2.5rem] sm:h-[844px] sm:shadow-2xl flex flex-col relative overflow-hidden">
+<div class="h-12 w-full flex justify-between items-center px-6 pt-2 z-20"><span class="text-sm font-semibold">9:41</span>
+<div class="flex space-x-2 items-center">
+<span class="material-symbols-outlined text-base">signal_cellular_alt</span>
+<span class="material-symbols-outlined text-base">wifi</span>
+<span class="material-symbols-outlined text-base">battery_full</span>
+</div></div>
+<div class="px-6 py-4 flex justify-between items-center z-10"><button class="p-2 rounded-full bg-white/40 dark:bg-gray-800/40 hover:bg-white/60 dark:hover:bg-gray-700/60 transition-colors border border-glass-border-light dark:border-glass-border-dark">
+<span class="material-symbols-outlined text-gray-700 dark:text-white">arrow_back</span>
+</button>
+<h1 class="text-lg font-semibold tracking-tight">Review Transaction</h1>
+<button class="p-2 rounded-full bg-white/40 dark:bg-gray-800/40 hover:bg-white/60 dark:hover:bg-gray-700/60 transition-colors border border-glass-border-light dark:border-glass-border-dark">
+<span class="material-symbols-outlined text-gray-700 dark:text-white">more_horiz</span>
+</button></div>
+<div class="flex-1 overflow-y-auto px-6 pb-24 scrollbar-hide z-10">
+<div class="flex justify-center mb-6"><div class="bg-primary/10 dark:bg-primary/20 border border-primary/30 backdrop-blur-md px-3 py-1 rounded-full flex items-center space-x-2 shadow-sm">
+<span class="material-symbols-outlined text-primary text-sm">auto_awesome</span>
+<span class="text-xs font-semibold text-primary">AI Captured • 99% Confidence</span>
+</div></div>
+<div class="relative w-full h-48 rounded-2xl bg-gradient-to-br from-gray-100 to-gray-200 dark:from-gray-800 dark:to-gray-900 mb-8 overflow-hidden shadow-inner flex items-center justify-center group">
+<div class="absolute inset-0 opacity-10 dark:opacity-20" style="background-image: radial-gradient(#8B5CF6 1px, transparent 1px); background-size: 10px 10px;"></div>
+<div class="w-24 h-32 bg-white dark:bg-gray-700 shadow-lg rounded transform -rotate-6 flex flex-col items-center justify-center p-2">
+<div class="w-12 h-12 bg-green-700 rounded-full flex items-center justify-center text-white font-bold text-xs mb-2">
+<img alt="Starbucks" class="w-full h-full object-cover rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBVpHtlSZR0bY922YfESBG4cN3ivALqGmArvdewTpLAv5SjUsA5L8hDB-C64P1ud2b6aIrohkMxKqjaAvR7hTnujRb3OTon4_ElIDLbBJG-wP7BDCoEgfB3CgbSWvqGgjX9j3wgls0XhIvJffiEweuB1nSsw2VnBULvHYGSdwTLXPGu9OIitEZGK6SFOzweuPwI2Dyw-i7169GbQnwvRvNNOmmm_NVP0Moo1dzrtv3bHusF5UuAuq4T6Xpf_dgly4OqOud-OPqrTktm"/>
+</div>
+<div class="w-16 h-1 bg-gray-200 dark:bg-gray-600 rounded mb-1"></div>
+<div class="w-10 h-1 bg-gray-200 dark:bg-gray-600 rounded"></div>
+</div>
+<div class="absolute inset-0 bg-gradient-to-b from-transparent via-primary/20 to-transparent h-full w-full animate-pulse pointer-events-none"></div>
+<div class="absolute top-2 right-2 bg-black/50 text-white text-[10px] px-2 py-0.5 rounded backdrop-blur">
+                    Scan #3920
+                </div>
+</div>
+<div class="space-y-4">
+<div class="bg-card-light dark:bg-card-dark glass-panel p-5 rounded-2xl border border-glass-border-light dark:border-glass-border-dark shadow-glass-light dark:shadow-glass-dark relative overflow-hidden">
+<div class="flex justify-between items-start">
+<div>
+<p class="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wider font-medium mb-1">Total Amount</p>
+<h2 class="text-3xl font-bold text-gray-900 dark:text-white">$5.50</h2>
+</div>
+<div class="relative w-10 h-10 flex items-center justify-center">
+<svg class="w-full h-full transform -rotate-90">
+<circle class="text-gray-200 dark:text-gray-700" cx="20" cy="20" fill="transparent" r="16" stroke="currentColor" stroke-width="3"></circle>
+<circle class="text-accent-green" cx="20" cy="20" fill="transparent" r="16" stroke="currentColor" stroke-dasharray="100" stroke-dashoffset="1" stroke-width="3"></circle>
+</svg>
+<span class="absolute text-[9px] font-bold text-accent-green">99%</span>
+</div>
+</div>
+</div>
+<div class="bg-card-light dark:bg-card-dark glass-panel p-4 rounded-2xl border border-glass-border-light dark:border-glass-border-dark shadow-glass-light dark:shadow-glass-dark flex items-center justify-between">
+<div class="flex items-center space-x-4"><div class="flex-1 bg-card-light dark:bg-card-dark glass-panel p-3 rounded-xl border border-glass-border-light dark:border-glass-border-dark flex items-center space-x-3 shadow-sm">
+<span class="material-symbols-outlined text-gray-400 text-lg">calendar_today</span>
+<div>
+<p class="text-[10px] text-gray-500 dark:text-gray-400 uppercase font-bold">Date</p>
+<p class="text-sm font-semibold">Today</p>
+</div>
+</div>
+<div class="flex-1 bg-card-light dark:bg-card-dark glass-panel p-3 rounded-xl border border-glass-border-light dark:border-glass-border-dark flex items-center space-x-3 shadow-sm">
+<span class="material-symbols-outlined text-gray-400 text-lg">schedule</span>
+<div>
+<p class="text-[10px] text-gray-500 dark:text-gray-400 uppercase font-bold">Time</p>
+<p class="text-sm font-semibold">8:45 AM</p>
+</div>
+</div></div>
+<div class="relative w-9 h-9 flex items-center justify-center glow-ring">
+<svg class="w-full h-full transform -rotate-90">
+<circle class="text-gray-200/50 dark:text-gray-700/50" cx="18" cy="18" fill="transparent" r="15" stroke="currentColor" stroke-width="3"></circle>
+<circle class="text-accent-green" cx="18" cy="18" fill="transparent" r="15" stroke="currentColor" stroke-dasharray="94" stroke-dashoffset="1" stroke-width="3"></circle>
+</svg>
+<span class="absolute text-[9px] font-bold text-accent-green">99%</span>
+</div>
+</div>
+<div class="bg-card-light dark:bg-card-dark glass-panel p-4 rounded-2xl border border-glass-border-light dark:border-glass-border-dark shadow-glass-light dark:shadow-glass-dark flex items-center justify-between">
+<div class="flex items-center space-x-4"><div class="flex-1 bg-card-light dark:bg-card-dark glass-panel p-3 rounded-xl border border-glass-border-light dark:border-glass-border-dark flex items-center space-x-3 shadow-sm">
+<span class="material-symbols-outlined text-gray-400 text-lg">calendar_today</span>
+<div>
+<p class="text-[10px] text-gray-500 dark:text-gray-400 uppercase font-bold">Date</p>
+<p class="text-sm font-semibold">Today</p>
+</div>
+</div>
+<div class="flex-1 bg-card-light dark:bg-card-dark glass-panel p-3 rounded-xl border border-glass-border-light dark:border-glass-border-dark flex items-center space-x-3 shadow-sm">
+<span class="material-symbols-outlined text-gray-400 text-lg">schedule</span>
+<div>
+<p class="text-[10px] text-gray-500 dark:text-gray-400 uppercase font-bold">Time</p>
+<p class="text-sm font-semibold">8:45 AM</p>
+</div>
+</div></div>
+<div class="relative w-9 h-9 flex items-center justify-center glow-ring">
+<svg class="w-full h-full transform -rotate-90">
+<circle class="text-gray-200/50 dark:text-gray-700/50" cx="18" cy="18" fill="transparent" r="15" stroke="currentColor" stroke-width="3"></circle>
+<circle class="text-accent-green" cx="18" cy="18" fill="transparent" r="15" stroke="currentColor" stroke-dasharray="94" stroke-dashoffset="2" stroke-width="3"></circle>
+</svg>
+<span class="absolute text-[9px] font-bold text-accent-green">98%</span>
+</div>
+</div>
+<div class="flex space-x-4"><div class="flex-1 bg-card-light dark:bg-card-dark glass-panel p-3 rounded-xl border border-glass-border-light dark:border-glass-border-dark flex items-center space-x-3 shadow-sm">
+<span class="material-symbols-outlined text-gray-400 text-lg">calendar_today</span>
+<div>
+<p class="text-[10px] text-gray-500 dark:text-gray-400 uppercase font-bold">Date</p>
+<p class="text-sm font-semibold">Today</p>
+</div>
+</div>
+<div class="flex-1 bg-card-light dark:bg-card-dark glass-panel p-3 rounded-xl border border-glass-border-light dark:border-glass-border-dark flex items-center space-x-3 shadow-sm">
+<span class="material-symbols-outlined text-gray-400 text-lg">schedule</span>
+<div>
+<p class="text-[10px] text-gray-500 dark:text-gray-400 uppercase font-bold">Time</p>
+<p class="text-sm font-semibold">8:45 AM</p>
+</div>
+</div></div>
+<div class="grid grid-cols-2 gap-3 mt-4"><button class="flex items-center justify-center space-x-2 py-3 px-4 bg-card-light dark:bg-card-dark glass-panel rounded-xl border border-glass-border-light dark:border-glass-border-dark shadow-sm hover:bg-white/60 dark:hover:bg-gray-700/60 transition-colors">
+<span class="material-symbols-outlined text-primary text-base">call_split</span>
+<span class="text-sm font-semibold">Split Bill</span>
+</button>
+<button class="flex items-center justify-center space-x-2 py-3 px-4 bg-card-light dark:bg-card-dark glass-panel rounded-xl border border-glass-border-light dark:border-glass-border-dark shadow-sm hover:bg-white/60 dark:hover:bg-gray-700/60 transition-colors">
+<span class="material-symbols-outlined text-primary text-base">label</span>
+<span class="text-sm font-semibold">Add Tag</span>
+</button></div>
+<div class="text-center mt-6"><button class="text-xs text-gray-500 dark:text-gray-400 hover:text-primary transition-colors flex items-center justify-center w-full space-x-1 font-medium">
+<span class="material-symbols-outlined text-sm">flag</span>
+<span>Report incorrect data</span>
+</button></div>
+</div>
+</div>
+<div class="absolute bottom-0 left-0 w-full p-6 bg-gradient-to-t from-white via-white/90 to-transparent dark:from-gray-900 dark:via-gray-900/90 pb-8 z-20"><button class="w-full bg-primary text-white py-4 rounded-xl font-bold shadow-lg shadow-primary/40 active:scale-[0.98] transition-all flex justify-center items-center space-x-2 group">
+<span class="text-lg">Confirm Transaction</span>
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">check_circle</span>
+</button></div>
+</main>
+<div class="fixed bottom-4 right-4 z-50">
+<button class="p-3 bg-gray-800 dark:bg-white text-white dark:text-gray-900 rounded-full shadow-lg" onclick="document.documentElement.classList.toggle('dark')"><span class="material-symbols-outlined block dark:hidden">dark_mode</span>
+<span class="material-symbols-outlined hidden dark:block">light_mode</span></button>
+</div>
+</body></html>

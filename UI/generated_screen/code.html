@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SpendWise AI - Notification Center</title>
+<!-- Google Fonts: Inter -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS v3 with Plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              900: '#0A0E1A',
+              800: '#141B2D',
+              700: '#1E293B',
+            },
+            electric: {
+              teal: '#2DD4BF',
+              blue: '#3B82F6',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+<style data-purpose="custom-glassmorphism">
+    /* Custom glassmorphism utilities not fully covered by standard tailwind classes */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .glass-nav {
+      background: rgba(10, 14, 26, 0.8);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+    .bg-gradient-main {
+      background: radial-gradient(circle at top right, #1e293b, #0a0e1a);
+    }
+    .glow-teal {
+      box-shadow: 0 0 15px rgba(45, 212, 191, 0.3);
+    }
+  </style>
+</head>
+<body class="bg-gradient-main text-slate-100 font-sans min-h-screen">
+<!-- BEGIN: MainHeader -->
+<header class="sticky top-0 z-50 glass-nav px-6 pt-12 pb-4 border-b border-white/5" data-purpose="app-header">
+<div class="flex items-center justify-between">
+<div class="flex items-center space-x-4">
+<button aria-label="Go back" class="p-2 hover:bg-white/10 rounded-full transition-colors">
+<svg class="h-6 w-6" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M15 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</button>
+<h1 class="text-xl font-bold tracking-tight">Notifications</h1>
+</div>
+<button class="text-sm font-medium text-electric-teal hover:opacity-80 transition-opacity" data-purpose="clear-all-action">
+        Mark all as read
+      </button>
+</div>
+</header>
+<!-- END: MainHeader -->
+<!-- BEGIN: NotificationContent -->
+<main class="px-5 py-6 space-y-8" data-purpose="notification-list">
+<!-- SECTION: Today -->
+<section>
+<h2 class="text-xs font-semibold uppercase tracking-widest text-slate-500 mb-4 px-1">Today</h2>
+<div class="space-y-3">
+<!-- Budget Alert Card -->
+<div class="glass-card rounded-2xl p-4 flex items-start space-x-4" data-purpose="budget-alert">
+<div class="flex-shrink-0 w-12 h-12 rounded-xl bg-orange-500/20 flex items-center justify-center border border-orange-500/30">
+<svg class="h-6 w-6 text-orange-400" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h3 class="font-semibold text-white">Budget Threshold</h3>
+<span class="text-[10px] text-slate-500">2m ago</span>
+</div>
+<p class="text-sm text-slate-400 mt-1 leading-relaxed">You've reached <span class="text-white font-medium">85%</span> of your monthly dining budget.</p>
+<div class="mt-3 w-full bg-white/5 rounded-full h-1.5 overflow-hidden">
+<div class="bg-orange-500 h-full rounded-full" style="width: 85%"></div>
+</div>
+</div>
+</div>
+<!-- Unusual Spending Card -->
+<div class="glass-card rounded-2xl p-4 flex items-start space-x-4" data-purpose="spending-alert">
+<div class="flex-shrink-0 w-12 h-12 rounded-xl bg-electric-teal/20 flex items-center justify-center border border-electric-teal/30 glow-teal">
+<svg class="h-6 w-6 text-electric-teal" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h3 class="font-semibold text-white">Unusual Spending</h3>
+<span class="text-[10px] text-slate-500">1h ago</span>
+</div>
+<p class="text-sm text-slate-400 mt-1 leading-relaxed">An unusual transaction of <span class="text-white font-medium">$142.00</span> was detected at "Global Gadgets".</p>
+<div class="mt-3 flex space-x-2">
+<button class="text-xs px-3 py-1.5 bg-electric-teal text-navy-900 font-bold rounded-lg hover:brightness-110 transition-all">Verify</button>
+<button class="text-xs px-3 py-1.5 bg-white/5 border border-white/10 rounded-lg hover:bg-white/10 transition-all">Dismiss</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION: Yesterday -->
+<section>
+<h2 class="text-xs font-semibold uppercase tracking-widest text-slate-500 mb-4 px-1">Yesterday</h2>
+<div class="space-y-3 opacity-80">
+<!-- Reminder Card -->
+<div class="glass-card rounded-2xl p-4 flex items-start space-x-4" data-purpose="bill-reminder">
+<div class="flex-shrink-0 w-12 h-12 rounded-xl bg-blue-500/20 flex items-center justify-center border border-blue-500/30">
+<svg class="h-6 w-6 text-blue-400" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h3 class="font-semibold text-white">Upcoming Bill</h3>
+<span class="text-[10px] text-slate-500">Yesterday</span>
+</div>
+<p class="text-sm text-slate-400 mt-1">Your <span class="text-white font-medium">Netflix Premium</span> subscription is due in 2 days ($19.99).</p>
+</div>
+</div>
+<!-- AI Insight Card -->
+<div class="glass-card rounded-2xl p-4 flex items-start space-x-4" data-purpose="ai-insight">
+<div class="flex-shrink-0 w-12 h-12 rounded-xl bg-purple-500/20 flex items-center justify-center border border-purple-500/30">
+<svg class="h-6 w-6 text-purple-400" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h3 class="font-semibold text-white">Smart Insight</h3>
+<span class="text-[10px] text-slate-500">Yesterday</span>
+</div>
+<p class="text-sm text-slate-400 mt-1">Based on your trends, you could save <span class="text-electric-teal font-medium">$45</span> this week by switching to home-brewed coffee.</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- END: NotificationContent -->
+<!-- BEGIN: BottomNavigation -->
+<nav class="fixed bottom-0 left-0 right-0 glass-nav border-t border-white/5 px-8 py-4 flex justify-between items-center" data-purpose="tab-bar">
+<button class="flex flex-col items-center space-y-1 text-slate-500 hover:text-white transition-colors">
+<svg class="h-6 w-6" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span class="text-[10px]">Home</span>
+</button>
+<button class="flex flex-col items-center space-y-1 text-slate-500 hover:text-white transition-colors">
+<svg class="h-6 w-6" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span class="text-[10px]">Stats</span>
+</button>
+<button class="relative flex flex-col items-center space-y-1 text-electric-teal">
+<svg class="h-6 w-6" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<div class="absolute -top-1 right-0 w-2 h-2 bg-electric-teal rounded-full glow-teal"></div>
+<span class="text-[10px] font-bold">Alerts</span>
+</button>
+<button class="flex flex-col items-center space-y-1 text-slate-500 hover:text-white transition-colors">
+<svg class="h-6 w-6" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span class="text-[10px]">Profile</span>
+</button>
+</nav>
+<!-- END: BottomNavigation -->
+<!-- Placeholder for extra padding at the bottom for scrolling past the nav -->
+<div class="h-24"></div>
+<script data-purpose="interaction-logic">
+    // Simple logic to simulate interaction feedback
+    document.querySelectorAll('.glass-card').forEach(card => {
+      card.addEventListener('touchstart', () => {
+        card.style.transform = 'scale(0.98)';
+        card.style.backgroundColor = 'rgba(255, 255, 255, 0.06)';
+      });
+      card.addEventListener('touchend', () => {
+        card.style.transform = 'scale(1)';
+        card.style.backgroundColor = 'rgba(255, 255, 255, 0.03)';
+      });
+    });
+  </script>
+</body></html>

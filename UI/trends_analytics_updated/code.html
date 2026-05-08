@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SpendWise AI - Trends &amp; Analytics</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2dd4bf",
+                        "navy-900": "#0f172a",
+                        "navy-800": "#1e293b",
+                        "background-light": "#f8fafc",
+                        "background-dark": "#020617",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "0.75rem", "xl": "1.25rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(30, 41, 59, 0.4);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+        .dark .glass-card {
+            background: rgba(15, 23, 42, 0.6);
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 font-display text-slate-900 dark:text-slate-100 antialiased">
+<div class="relative flex min-h-screen flex-col overflow-x-hidden bg-gradient-to-b from-slate-50 to-slate-100 dark:from-navy-900 dark:to-background-dark">
+<header class="sticky top-0 z-20 flex items-center bg-white/70 dark:bg-navy-900/70 backdrop-blur-xl p-4 justify-between border-b border-white/10">
+<div class="flex size-10 items-center justify-center rounded-xl hover:bg-black/5 dark:hover:bg-white/5 cursor-pointer">
+<span class="material-symbols-outlined">arrow_back</span>
+</div>
+<h2 class="text-lg font-bold leading-tight tracking-tight flex-1 text-center">Trends &amp; Analytics</h2>
+<div class="flex size-10 items-center justify-center">
+<button class="flex items-center justify-center rounded-xl h-10 w-10 bg-primary/10 text-primary hover:bg-primary/20 transition-all">
+<span class="material-symbols-outlined text-[20px]">calendar_today</span>
+</button>
+</div>
+</header>
+<nav class="bg-transparent px-4 mt-2 sticky top-[73px] z-10">
+<div class="flex gap-6 overflow-x-auto no-scrollbar py-2">
+<a class="px-4 py-1.5 rounded-full text-sm font-semibold text-slate-500 dark:text-slate-400 whitespace-nowrap" href="#">Overview</a>
+<a class="px-4 py-1.5 rounded-full text-sm font-bold bg-primary text-navy-900 whitespace-nowrap shadow-lg shadow-primary/20" href="#">Forecasts</a>
+<a class="px-4 py-1.5 rounded-full text-sm font-semibold text-slate-500 dark:text-slate-400 whitespace-nowrap" href="#">Anomalies</a>
+<a class="px-4 py-1.5 rounded-full text-sm font-semibold text-slate-500 dark:text-slate-400 whitespace-nowrap" href="#">Categories</a>
+</div>
+</nav>
+<main class="flex-1 p-4 space-y-6">
+<section class="glass-card rounded-2xl p-6 relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full blur-3xl -mr-16 -mt-16"></div>
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-sm font-medium text-slate-500 dark:text-slate-400 tracking-wide uppercase">Spending Projection</h3>
+<span class="px-2.5 py-1 rounded-lg bg-primary/10 text-primary text-[10px] font-bold tracking-widest">AI ENGINE</span>
+</div>
+<div class="flex flex-col">
+<p class="text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">$3,420.50</p>
+<div class="flex items-center gap-2 mt-2">
+<span class="bg-emerald-500/10 text-emerald-500 px-2 py-0.5 rounded-md font-bold flex items-center text-xs">
+<span class="material-symbols-outlined text-xs mr-1">trending_up</span>
+                            +12%
+                        </span>
+<span class="text-slate-500 dark:text-slate-400 text-xs">vs. last month</span>
+</div>
+</div>
+<div class="mt-8 h-[160px] w-full relative">
+<svg fill="none" height="100%" preserveaspectratio="none" viewbox="0 0 400 150" width="100%" xmlns="http://www.w3.org/2000/svg">
+<path d="M0 120C20 115 40 90 60 95C80 100 100 60 120 70C140 80 160 40 180 50C200 60 220 30 240 35C260 40 280 10 300 15C320 20 340 5 360 10C380 15 400 2V150H0V120Z" fill="url(#tealGradient)"></path>
+<path d="M0 120C20 115 40 90 60 95C80 100 100 60 120 70C140 80 160 40 180 50C200 60 220 30 240 35C260 40 280 10 300 15C320 20 340 5 360 10C380 15 400 2" filter="drop-shadow(0 0 8px rgba(45, 212, 191, 0.5))" stroke="#2dd4bf" stroke-linecap="round" stroke-width="4"></path>
+<defs>
+<lineargradient id="tealGradient" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.3"></stop>
+<stop offset="100%" stop-color="#2dd4bf" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+</svg>
+<div class="flex justify-between mt-6 px-1">
+<span class="text-[10px] font-bold text-slate-400 tracking-tighter">WEEK 1</span>
+<span class="text-[10px] font-bold text-slate-400 tracking-tighter">WEEK 2</span>
+<span class="text-[10px] font-bold text-slate-400 tracking-tighter">WEEK 3</span>
+<span class="text-[10px] font-bold text-slate-400 tracking-tighter">WEEK 4</span>
+<span class="text-[10px] font-black text-primary tracking-widest">FORECAST</span>
+</div>
+</div>
+</section>
+<section class="glass-card border-primary/30 rounded-2xl p-5 shadow-xl shadow-primary/5">
+<div class="flex items-start gap-4">
+<div class="bg-primary text-navy-900 p-2.5 rounded-xl shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-[24px] fill-[1]">warning</span>
+</div>
+<div>
+<h4 class="font-bold text-base leading-tight dark:text-white">Budget Alert</h4>
+<p class="text-slate-500 dark:text-slate-300 text-sm mt-1.5 leading-relaxed">At current rate, you'll exceed your <span class="text-primary font-bold underline decoration-2 underline-offset-2">Dining</span> budget by Friday. Consider eating in for the next 3 days.</p>
+</div>
+</div>
+</section>
+<div class="grid grid-cols-2 gap-4"><div class="glass-card rounded-2xl p-5 flex flex-col gap-3 group hover:border-primary/50 transition-colors">
+<div class="size-10 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center">
+<span class="material-symbols-outlined text-2xl">ac_unit</span>
+</div>
+<div>
+<p class="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-1">Seasonal Pattern</p>
+<p class="text-sm font-bold leading-tight dark:text-slate-100">Utilities increase 15% during winter months.</p>
+</div>
+</div>
+<div class="glass-card rounded-2xl p-5 flex flex-col gap-3 group hover:border-primary/50 transition-colors">
+<div class="size-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-2xl">psychology</span>
+</div>
+<div>
+<p class="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-1">Anomaly Detected</p>
+<p class="text-sm font-bold leading-tight dark:text-slate-100">Double billing found for "Cloud Storage Inc".</p>
+</div>
+</div></div>
+<section class="space-y-4"><h3 class="text-lg font-bold px-1">Top Predicted Expenses</h3>
+<div class="space-y-3">
+<div class="flex items-center justify-between p-4 glass-card rounded-2xl border-white/5">
+<div class="flex items-center gap-4">
+<div class="size-12 rounded-2xl bg-white/5 dark:bg-white/5 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-2xl">door_front</span>
+</div>
+<div>
+<p class="font-bold text-sm dark:text-white">Monthly Rent</p>
+<p class="text-[11px] font-medium text-slate-500 dark:text-slate-400 mt-0.5">Due in 4 days</p>
+</div>
+</div>
+<p class="font-black text-sm tracking-tight">$1,850.00</p>
+</div>
+<div class="flex items-center justify-between p-4 glass-card rounded-2xl border-white/5">
+<div class="flex items-center gap-4">
+<div class="size-12 rounded-2xl bg-white/5 dark:bg-white/5 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-2xl">electric_bolt</span>
+</div>
+<div>
+<p class="font-bold text-sm dark:text-white">Power Bill (Est.)</p>
+<p class="text-[11px] font-medium text-slate-500 dark:text-slate-400 mt-0.5">Due in 12 days</p>
+</div>
+</div>
+<p class="font-black text-sm tracking-tight">$142.30</p>
+</div>
+</div></section>
+</main>
+<nav class="sticky bottom-0 z-20 flex gap-2 border-t border-white/5 bg-white/70 dark:bg-navy-900/80 backdrop-blur-xl px-4 pb-8 pt-3">
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-slate-400 hover:text-slate-600 dark:text-slate-500 dark:hover:text-slate-300 transition-colors" href="#">
+<span class="material-symbols-outlined">home</span>
+<p class="text-[10px] font-bold uppercase tracking-widest">Home</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-primary" href="#">
+<span class="material-symbols-outlined fill-[1] scale-110">monitoring</span>
+<p class="text-[10px] font-black uppercase tracking-widest">Trends</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-slate-400 dark:text-slate-500" href="#">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+<p class="text-[10px] font-bold uppercase tracking-widest">Budgets</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-slate-400 dark:text-slate-500" href="#">
+<span class="material-symbols-outlined">settings</span>
+<p class="text-[10px] font-bold uppercase tracking-widest">Settings</p>
+</a>
+</nav>
+</div>
+</body></html>

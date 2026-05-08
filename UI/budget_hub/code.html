@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SpendWise AI - Budget Hub</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ec5b13",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#221610",
+                        "coral-alert": "#ff7f50",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Public Sans', sans-serif; }
+        .circular-progress {
+            background: conic-gradient(var(--progress-color) calc(var(--percentage) * 1%), #e5e7eb 0);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display">
+<div class="max-w-md mx-auto min-h-screen flex flex-col bg-background-light dark:bg-background-dark shadow-xl overflow-hidden">
+<!-- Header -->
+<header class="flex items-center p-4 justify-between bg-white/80 dark:bg-background-dark/80 backdrop-blur-md sticky top-0 z-10 border-b border-primary/10">
+<div class="flex size-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
+<span class="material-symbols-outlined">menu</span>
+</div>
+<h1 class="text-lg font-bold tracking-tight text-slate-900 dark:text-slate-100">Budget Hub</h1>
+<div class="flex size-10 items-center justify-center rounded-full border-2 border-primary/20 p-0.5 overflow-hidden">
+<img alt="Profile" class="rounded-full object-cover" data-alt="User profile photo in circular frame" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4qP_f1whfTpc1vv7LYhXi01eoqWIm0PyzTrkLizwUK93-cGxEEAT-NlIqNcp59yEQnQ8SFcz0yrBQ1mlEcSV-4Hm4LzW55Ci34l4XCnR6z9SXoFp_roBjAYlLFR3D-7X_TcLtTBGrOWak8eib0GbztcUJ6OVQDVc8jPYaHPj-tP1dBuq2nftheOjdbjg0ADDAbC7V32Oqcp4uBkS6z-MGZUj2ztsTWvenMf2Iwg24oPpRKlc8APHIv_YVG9PY-GRB5C2xrCO6yXsj"/>
+</div>
+</header>
+<main class="flex-1 overflow-y-auto pb-24">
+<!-- Total Spending Section -->
+<section class="p-6 bg-white dark:bg-slate-900/40 mt-2 mx-4 rounded-xl shadow-sm">
+<div class="flex justify-between items-end mb-4">
+<div>
+<p class="text-sm font-medium text-slate-500 dark:text-slate-400">Total Spent this Month</p>
+<h2 class="text-3xl font-bold text-slate-900 dark:text-slate-50">$1,687.50</h2>
+</div>
+<div class="text-right">
+<p class="text-xs font-semibold text-primary">Remaining</p>
+<p class="text-lg font-bold text-slate-700 dark:text-slate-200">$562.50</p>
+</div>
+</div>
+<div class="w-full bg-slate-100 dark:bg-slate-800 h-3 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 75%;"></div>
+</div>
+<div class="mt-3 flex items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400">
+<span class="material-symbols-outlined text-sm">schedule</span>
+<span>9 days left in billing cycle</span>
+</div>
+</section>
+<!-- Alerts Section -->
+<section class="px-4 pt-6">
+<div class="flex items-center gap-2 mb-3">
+<span class="material-symbols-outlined text-coral-alert fill-1">warning</span>
+<h3 class="text-sm font-bold uppercase tracking-wider text-coral-alert">Overspending Alerts</h3>
+</div>
+<div class="bg-coral-alert/10 border border-coral-alert/20 p-4 rounded-xl flex items-start gap-3">
+<div class="bg-coral-alert text-white p-2 rounded-lg shrink-0">
+<span class="material-symbols-outlined">restaurant</span>
+</div>
+<div>
+<p class="text-sm font-bold text-slate-900 dark:text-slate-50">Dining budget exceeded</p>
+<p class="text-xs text-slate-600 dark:text-slate-400 mt-1">You've spent $45.20 more than your monthly target for Food &amp; Drinks.</p>
+</div>
+</div>
+</section>
+<!-- Category Breakdown -->
+<section class="px-4 pt-8">
+<div class="flex justify-between items-center mb-6">
+<h3 class="text-xl font-bold text-slate-900 dark:text-slate-50">Category Health</h3>
+<button class="text-xs font-semibold text-primary bg-primary/10 px-3 py-1 rounded-full">View All</button>
+</div>
+<div class="grid grid-cols-3 gap-4">
+<!-- Category 1: Food -->
+<div class="flex flex-col items-center">
+<div class="relative flex items-center justify-center w-20 h-20 rounded-full circular-progress" style="--percentage: 105; --progress-color: #ff7f50;">
+<div class="absolute inset-2 bg-background-light dark:bg-background-dark rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-coral-alert">restaurant</span>
+</div>
+</div>
+<p class="mt-2 text-xs font-bold text-slate-700 dark:text-slate-300">Food</p>
+<p class="text-[10px] text-coral-alert font-bold">105%</p>
+</div>
+<!-- Category 2: Transport -->
+<div class="flex flex-col items-center">
+<div class="relative flex items-center justify-center w-20 h-20 rounded-full circular-progress" style="--percentage: 62; --progress-color: #ec5b13;">
+<div class="absolute inset-2 bg-background-light dark:bg-background-dark rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">commute</span>
+</div>
+</div>
+<p class="mt-2 text-xs font-bold text-slate-700 dark:text-slate-300">Transport</p>
+<p class="text-[10px] text-slate-500 dark:text-slate-400 font-bold">62%</p>
+</div>
+<!-- Category 3: Entertainment -->
+<div class="flex flex-col items-center">
+<div class="relative flex items-center justify-center w-20 h-20 rounded-full circular-progress" style="--percentage: 38; --progress-color: #ec5b13;">
+<div class="absolute inset-2 bg-background-light dark:bg-background-dark rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">confirmation_number</span>
+</div>
+</div>
+<p class="mt-2 text-xs font-bold text-slate-700 dark:text-slate-300">Leisure</p>
+<p class="text-[10px] text-slate-500 dark:text-slate-400 font-bold">38%</p>
+</div>
+</div>
+</section>
+<!-- AI Insights -->
+<section class="px-4 pt-8 pb-4">
+<div class="bg-primary/5 dark:bg-primary/10 rounded-2xl p-5 border border-primary/10">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary text-xl">smart_toy</span>
+<h3 class="text-sm font-bold text-primary uppercase tracking-widest">AI Insights</h3>
+</div>
+<p class="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-4">
+                        Based on your spending patterns, you're likely to save <span class="font-bold text-primary">$120</span> by month-end.
+                    </p>
+<div class="space-y-3">
+<div class="bg-white/80 dark:bg-slate-800/80 p-3 rounded-xl flex items-center justify-between border border-primary/5 shadow-sm">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-emerald-100 dark:bg-emerald-900/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-emerald-600 dark:text-emerald-400 text-sm">trending_down</span>
+</div>
+<div>
+<p class="text-[10px] font-semibold text-slate-400 uppercase">Suggested Adjustment</p>
+<p class="text-xs font-bold text-slate-800 dark:text-slate-100">Reduce Food budget by $50</p>
+</div>
+</div>
+<button class="text-primary text-xs font-bold">Apply</button>
+</div>
+<div class="bg-white/80 dark:bg-slate-800/80 p-3 rounded-xl flex items-center justify-between border border-primary/5 shadow-sm">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-blue-600 dark:text-blue-400 text-sm">savings</span>
+</div>
+<div>
+<p class="text-[10px] font-semibold text-slate-400 uppercase">Smart Move</p>
+<p class="text-xs font-bold text-slate-800 dark:text-slate-100">Move $30 to Emergency Fund</p>
+</div>
+</div>
+<button class="text-primary text-xs font-bold">Apply</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-white/95 dark:bg-background-dark/95 backdrop-blur-lg border-t border-primary/10 px-6 py-2 pb-6 flex justify-between items-center z-20">
+<a class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="text-[10px] font-bold">Home</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-primary" href="#">
+<span class="material-symbols-outlined fill-1">pie_chart</span>
+<span class="text-[10px] font-bold">Budget</span>
+</a>
+<div class="relative -top-6">
+<button class="bg-primary text-white size-14 rounded-full shadow-lg shadow-primary/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-3xl">add</span>
+</button>
+</div>
+<a class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500" href="#">
+<span class="material-symbols-outlined">insights</span>
+<span class="text-[10px] font-bold">Insights</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[10px] font-bold">Settings</span>
+</a>
+</nav>
+</div>
+</body></html>

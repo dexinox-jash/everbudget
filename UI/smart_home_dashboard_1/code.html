@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SpendWise AI Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#00E5FF", // Electric teal for scan button
+              "background-light": "#F3F4F6", // Light gray for light mode
+              "background-dark": "#0B1120", // Deep navy for dark mode
+              "surface-light": "#FFFFFF",
+              "surface-dark": "#1E293B", // Lighter navy
+              "text-primary-light": "#111827",
+              "text-primary-dark": "#F9FAFB",
+              "text-secondary-light": "#6B7280",
+              "text-secondary-dark": "#9CA3AF",
+              "accent-purple": "#8B5CF6",
+              "accent-pink": "#EC4899",
+            },
+            fontFamily: {
+              display: ["Inter", "sans-serif"],
+            },
+            borderRadius: {
+              DEFAULT: "1rem",
+              xl: "1.5rem",
+              "2xl": "2rem",
+            },
+            boxShadow: {
+              'glow': '0 0 20px rgba(0, 229, 255, 0.5)',
+              'card': '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)',
+            }
+          },
+        },
+      };
+    </script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet"/>
+<style>
+        body { font-family: 'Inter', sans-serif; }@keyframes gaugeFill {
+            from { stroke-dashoffset: 100; }
+            to { stroke-dashoffset: 35; }
+        }
+        .gauge-path {
+            stroke-dasharray: 100;
+            stroke-dashoffset: 100;
+            animation: gaugeFill 1.5s ease-out forwards;
+        }
+        .glass-effect {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-text-primary-light dark:text-text-primary-dark min-h-screen flex justify-center items-center p-4 sm:p-8">
+<div class="w-full max-w-sm bg-background-light dark:bg-background-dark h-[844px] overflow-hidden rounded-[40px] shadow-2xl relative border-8 border-white dark:border-gray-800 box-content">
+<div class="absolute top-0 w-full h-12 flex justify-between items-center px-6 z-20">
+<span class="text-sm font-semibold">9:41</span>
+<div class="flex space-x-2">
+<span class="material-icons-round text-sm">signal_cellular_alt</span>
+<span class="material-icons-round text-sm">wifi</span>
+<span class="material-icons-round text-sm">battery_full</span>
+</div>
+</div>
+<div class="h-full overflow-y-auto pt-16 pb-24 px-6 scrollbar-hide">
+<div class="flex justify-between items-center mb-8">
+<div>
+<h1 class="text-2xl font-bold tracking-tight">Hello, Alex 👋</h1>
+<p class="text-text-secondary-light dark:text-text-secondary-dark text-sm">Your financial pulse is stable.</p>
+</div>
+<div class="w-10 h-10 rounded-full bg-gradient-to-tr from-accent-purple to-accent-pink p-[2px]">
+<img alt="Profile" class="w-full h-full rounded-full object-cover border-2 border-background-light dark:border-background-dark" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDiKE5W3TQulWYZ3vUkRuzs1mSCwzwdT-d7XaHAt7sJOEGzRn3bbqhXdg_sRZ-q-I-Z2Tq7P98keRc6UeV3YQvmqE1x-dGNBM2c9LlhIc0xHsW5XoUVmQ2zaLuPpAG0BRjsSLwnjZk3AD8LdTUwjS5VQALddZPhdK4sn0y1em1QnJWNq_HsvR_F-BfC7UtGj2WAdx5lYv9hUXs0q79dX7D1WF_J47qKXYGXkJ3tZK_VZHu1Ul0EPYe-GBqhU4JgpTcTKvOfUu-p9Qp6"/>
+</div>
+</div>
+<div class="bg-surface-light dark:bg-surface-dark rounded-2xl p-6 shadow-card mb-6 relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary opacity-5 rounded-full blur-3xl -mr-10 -mt-10"></div>
+<h2 class="text-sm font-semibold text-text-secondary-light dark:text-text-secondary-dark mb-4 uppercase tracking-wider">Spending Velocity</h2>
+<div class="relative flex flex-col items-center justify-center">
+<svg class="w-full h-32 transform" viewBox="0 0 100 55">
+<path class="text-gray-200 dark:text-gray-700" d="M 10 50 A 40 40 0 0 1 90 50" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="8"></path>
+<path class="gauge-path" d="M 10 50 A 40 40 0 0 1 90 50" fill="none" stroke="#00E5FF" stroke-linecap="round" stroke-width="8"></path>
+</svg>
+<div class="absolute bottom-0 text-center">
+<span class="text-4xl font-bold block text-text-primary-light dark:text-white">$1,240</span>
+<span class="text-xs text-text-secondary-light dark:text-text-secondary-dark">Left to spend</span>
+</div>
+</div>
+<div class="flex justify-between mt-4 text-xs text-text-secondary-light dark:text-text-secondary-dark font-medium">
+<span>$0</span>
+<span>$2,500 Limit</span>
+</div>
+</div>
+<div class="bg-gradient-to-br from-indigo-500 to-purple-600 rounded-2xl p-6 mb-8 text-white shadow-lg relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4 opacity-20">
+<span class="material-icons-round text-6xl">auto_awesome</span>
+</div>
+<div class="flex items-center space-x-2 mb-2">
+<span class="bg-white/20 p-1 rounded-md">
+<span class="material-icons-round text-sm">insights</span>
+</span>
+<span class="text-xs font-semibold uppercase tracking-wide opacity-90">AI Insight</span>
+</div>
+<p class="text-lg font-medium leading-snug mb-3 pr-8">
+                    You're spending <span class="font-bold text-primary">23% more</span> on dining out this week.
+                </p>
+<button class="text-xs bg-white/20 hover:bg-white/30 transition px-3 py-1.5 rounded-lg backdrop-blur-sm flex items-center">
+                    See details <span class="material-icons-round text-sm ml-1">arrow_forward</span>
+</button>
+</div>
+<div class="mb-4">
+<div class="flex justify-between items-end mb-4">
+<h3 class="font-bold text-lg">Recent Transactions</h3>
+<a class="text-primary text-sm font-medium hover:underline" href="#">View All</a>
+</div>
+<div class="space-y-3">
+<div class="bg-surface-light dark:bg-surface-dark p-4 rounded-xl flex items-center justify-between shadow-sm">
+<div class="flex items-center space-x-4">
+<div class="w-10 h-10 rounded-full bg-orange-100 dark:bg-orange-900/30 flex items-center justify-center text-orange-500 dark:text-orange-400">
+<span class="material-icons-round">restaurant</span>
+</div>
+<div>
+<h4 class="font-semibold text-sm">Sushi Samba</h4>
+<p class="text-xs text-text-secondary-light dark:text-text-secondary-dark">Dinner • Today</p>
+</div>
+</div>
+<span class="font-bold text-sm text-red-500">-$84.50</span>
+</div>
+<div class="bg-surface-light dark:bg-surface-dark p-4 rounded-xl flex items-center justify-between shadow-sm">
+<div class="flex items-center space-x-4">
+<div class="w-10 h-10 rounded-full bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center text-blue-500 dark:text-blue-400">
+<span class="material-icons-round">local_grocery_store</span>
+</div>
+<div>
+<h4 class="font-semibold text-sm">Whole Foods</h4>
+<p class="text-xs text-text-secondary-light dark:text-text-secondary-dark">Groceries • Yesterday</p>
+</div>
+</div>
+<span class="font-bold text-sm text-text-primary-light dark:text-white">-$126.20</span>
+</div>
+<div class="bg-surface-light dark:bg-surface-dark p-4 rounded-xl flex items-center justify-between shadow-sm">
+<div class="flex items-center space-x-4">
+<div class="w-10 h-10 rounded-full bg-green-100 dark:bg-green-900/30 flex items-center justify-center text-green-500 dark:text-green-400">
+<span class="material-icons-round">work</span>
+</div>
+<div>
+<h4 class="font-semibold text-sm">Upwork Inc.</h4>
+<p class="text-xs text-text-secondary-light dark:text-text-secondary-dark">Income • Yesterday</p>
+</div>
+</div>
+<span class="font-bold text-sm text-green-500">+$450.00</span>
+</div>
+<div class="bg-surface-light dark:bg-surface-dark p-4 rounded-xl flex items-center justify-between shadow-sm">
+<div class="flex items-center space-x-4">
+<div class="w-10 h-10 rounded-full bg-pink-100 dark:bg-pink-900/30 flex items-center justify-center text-pink-500 dark:text-pink-400">
+<span class="material-icons-round">movie</span>
+</div>
+<div>
+<h4 class="font-semibold text-sm">Netflix</h4>
+<p class="text-xs text-text-secondary-light dark:text-text-secondary-dark">Subscription • Sep 20</p>
+</div>
+</div>
+<span class="font-bold text-sm text-text-primary-light dark:text-white">-$15.99</span>
+</div>
+</div>
+</div>
+<div class="h-16"></div>
+</div>
+<div class="absolute bottom-6 left-0 right-0 flex justify-center z-30 pointer-events-none">
+<button class="bg-primary text-black w-16 h-16 rounded-2xl flex items-center justify-center shadow-glow transform transition hover:scale-105 active:scale-95 pointer-events-auto">
+<span class="material-icons-round text-3xl">center_focus_strong</span>
+</button>
+</div>
+<div class="absolute bottom-0 w-full h-20 bg-surface-light/80 dark:bg-surface-dark/80 glass-effect border-t border-gray-200 dark:border-gray-700 flex justify-around items-center px-4 pb-2 z-20">
+<button class="flex flex-col items-center justify-center text-primary w-12 h-12">
+<span class="material-icons-round">home</span>
+</button>
+<button class="flex flex-col items-center justify-center text-text-secondary-light dark:text-text-secondary-dark w-12 h-12 hover:text-primary dark:hover:text-primary transition">
+<span class="material-icons-round">pie_chart</span>
+</button>
+<div class="w-12"></div> 
+<button class="flex flex-col items-center justify-center text-text-secondary-light dark:text-text-secondary-dark w-12 h-12 hover:text-primary dark:hover:text-primary transition">
+<span class="material-icons-round">account_balance_wallet</span>
+</button>
+<button class="flex flex-col items-center justify-center text-text-secondary-light dark:text-text-secondary-dark w-12 h-12 hover:text-primary dark:hover:text-primary transition">
+<span class="material-icons-round">person</span>
+</button>
+</div>
+</div>
+
+</body></html>

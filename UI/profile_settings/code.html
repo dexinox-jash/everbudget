@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SpendWise AI - Profile &amp; Settings</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ec5b13",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#221610",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Public Sans', sans-serif; }
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(236, 91, 19, 0.1);
+        }
+        .dark .glass {
+            background: rgba(34, 22, 16, 0.7);
+            border: 1px solid rgba(236, 91, 19, 0.2);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen">
+<div class="max-w-md mx-auto min-h-screen flex flex-col pb-24">
+<header class="sticky top-0 z-50 glass px-6 py-4 flex items-center justify-between border-b border-primary/10">
+<button class="p-2 hover:bg-primary/10 rounded-full transition-colors">
+<span class="material-symbols-outlined text-slate-900 dark:text-slate-100">arrow_back</span>
+</button>
+<h1 class="text-lg font-semibold tracking-tight">Settings</h1>
+<button class="p-2 hover:bg-primary/10 rounded-full transition-colors">
+<span class="material-symbols-outlined text-slate-900 dark:text-slate-100">share</span>
+</button>
+</header>
+<main class="flex-1 px-6 pt-8 space-y-8">
+<section class="flex flex-col items-center gap-4">
+<div class="relative">
+<div class="w-24 h-24 rounded-full border-4 border-white dark:border-slate-800 shadow-xl overflow-hidden bg-primary/20">
+<img alt="Alex Morgan" class="w-full h-full object-cover" data-alt="Close up portrait of a smiling woman with glasses" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDgdGbl7479tQDR5wHbiB31SjnRzVxVKG4lR4xplqe3Dt4PZ0o_KoKRBfMtIv3ajvlcU2gw9gxWQYrrioynaquf9w-6xpAOHIsrOslt82f8HwlxpA1b6Z7xxzinYJtBYqdOuaB5Hf25POzWX5d8e1ua7HM0r7_1DnnOVxjKkY1Qv6_O1Rntlxi_76EYuUKWie9H2mtEiwbIgP7jNJhl45Vb5d8_OSc7sHMOyAfWXSNo7g1RurBt7XRmqeEoSUenHuc3whHSIaBYRsi7"/>
+</div>
+<div class="absolute -bottom-1 -right-1 bg-primary text-white text-[10px] font-bold px-2 py-1 rounded-full border-2 border-white dark:border-slate-800">
+                        PRO
+                    </div>
+</div>
+<div class="text-center">
+<h2 class="text-xl font-bold">Alex Morgan</h2>
+<p class="text-slate-500 dark:text-slate-400 text-sm">alex.morgan@spendwise.ai</p>
+</div>
+</section>
+<section class="space-y-3">
+<h3 class="text-xs font-bold uppercase tracking-widest text-primary px-1">Financial Accounts</h3>
+<div class="space-y-2">
+<div class="flex items-center justify-between p-4 glass rounded-xl shadow-sm hover:shadow-md transition-shadow cursor-pointer">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">account_balance</span>
+</div>
+<div>
+<p class="font-medium">Linked Banks</p>
+<p class="text-xs text-slate-500">Chase, Wells Fargo, AMEX</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-slate-400">chevron_right</span>
+</div>
+<div class="flex items-center gap-4 p-4 border-2 border-dashed border-primary/20 rounded-xl hover:bg-primary/5 transition-colors cursor-pointer group">
+<div class="w-10 h-10 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center group-hover:bg-primary/20">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary">add</span>
+</div>
+<p class="font-medium text-slate-600 dark:text-slate-400">Add New Account</p>
+</div>
+</div>
+</section>
+<section class="space-y-3">
+<h3 class="text-xs font-bold uppercase tracking-widest text-primary px-1">AI Preferences</h3>
+<div class="glass rounded-xl overflow-hidden divide-y divide-primary/10 shadow-sm">
+<div class="flex items-center justify-between p-4 hover:bg-primary/5 transition-colors">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-slate-500">psychology</span>
+<span class="font-medium">AI Learning Feedback</span>
+</div>
+<span class="material-symbols-outlined text-slate-400">chevron_right</span>
+</div>
+<div class="flex items-center justify-between p-4 hover:bg-primary/5 transition-colors">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-slate-500">category</span>
+<span class="font-medium">Auto-Categorization</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+</section>
+<section class="space-y-3">
+<h3 class="text-xs font-bold uppercase tracking-widest text-primary px-1">App Settings</h3>
+<div class="glass rounded-xl overflow-hidden divide-y divide-primary/10 shadow-sm">
+<div class="flex items-center justify-between p-4">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-slate-500">payments</span>
+<span class="font-medium">Currency</span>
+</div>
+<span class="text-sm font-semibold text-primary">USD ($)</span>
+</div>
+<div class="flex items-center justify-between p-4">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-slate-500">language</span>
+<span class="font-medium">Language</span>
+</div>
+<span class="text-sm text-slate-500">English (US)</span>
+</div>
+<div class="flex items-center justify-between p-4">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-slate-500">dark_mode</span>
+<span class="font-medium">Dark Mode</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+</section>
+<section class="space-y-3">
+<h3 class="text-xs font-bold uppercase tracking-widest text-primary px-1">Data &amp; Privacy</h3>
+<div class="glass rounded-xl overflow-hidden divide-y divide-primary/10 shadow-sm">
+<div class="flex items-center justify-between p-4 hover:bg-primary/5 transition-colors">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-slate-500">file_download</span>
+<span class="font-medium">Export Data</span>
+</div>
+</div>
+<div class="flex items-center justify-between p-4 hover:bg-primary/5 transition-colors">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-slate-500">security</span>
+<span class="font-medium">Security &amp; Privacy</span>
+</div>
+<span class="material-symbols-outlined text-slate-400">chevron_right</span>
+</div>
+</div>
+</section>
+<section class="pt-4 pb-12">
+<button class="w-full py-4 glass rounded-xl text-red-500 font-bold flex items-center justify-center gap-2 hover:bg-red-50 dark:hover:bg-red-900/10 transition-colors border border-red-200 dark:border-red-900/20">
+<span class="material-symbols-outlined">logout</span>
+                    Log Out
+                </button>
+<p class="text-center text-xs text-slate-400 mt-6">SpendWise AI v2.4.1 (Build 890)</p>
+</section>
+</main>
+<nav class="fixed bottom-0 left-0 right-0 max-w-md mx-auto glass border-t border-primary/10 px-6 py-2 flex justify-between items-center z-50">
+<a class="flex flex-col items-center gap-1 p-2 text-slate-400" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="text-[10px] font-medium">Home</span>
+</a>
+<a class="flex flex-col items-center gap-1 p-2 text-slate-400" href="#">
+<span class="material-symbols-outlined">insights</span>
+<span class="text-[10px] font-medium">Insights</span>
+</a>
+<a class="flex flex-col items-center gap-1 p-2 text-slate-400" href="#">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+<span class="text-[10px] font-medium">Wallet</span>
+</a>
+<a class="flex flex-col items-center gap-1 p-2 text-primary" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">person</span>
+<span class="text-[10px] font-bold">Profile</span>
+</a>
+</nav>
+</div>
+</body></html>

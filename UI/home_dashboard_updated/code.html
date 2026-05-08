@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SpendWise AI Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography">      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#FFD700",
+              "background-light": "#0F172A", 
+              "background-dark": "#020617", 
+              "surface-light": "rgba(255, 255, 255, 0.05)",
+              "surface-dark": "rgba(15, 23, 42, 0.7)",
+              "text-primary-light": "#F8FAFC",
+              "text-primary-dark": "#F1F5F9",
+              "text-secondary-light": "#94A3B8",
+              "text-secondary-dark": "#64748B",
+              "card-yellow": "#FFE033",
+              "accent-teal": "#2DD4BF",
+            },
+            fontFamily: {
+              display: ["Inter", "sans-serif"],
+              body: ["Inter", "sans-serif"],
+            },
+            borderRadius: {
+              DEFAULT: "1rem",
+              xl: "1.5rem",
+              "2xl": "2rem",
+              "3xl": "2.5rem",
+            },
+            boxShadow: {
+              'soft': '0 4px 20px -2px rgba(0, 0, 0, 0.05)',
+              'card': '0 10px 30px -5px rgba(0, 0, 0, 0.3)',
+              'glow': '0 0 25px rgba(45, 212, 191, 0.5)',
+              'glass': 'inset 0 0 0 1px rgba(255, 255, 255, 0.1)',
+            }
+          },
+        },
+      };</script>
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#FFD700", // Gold/Yellow for main card
+              "background-light": "#F8F9FA", // Very light gray/white background
+              "background-dark": "#0B1120", 
+              "surface-light": "#FFFFFF",
+              "surface-dark": "#1E293B",
+              "text-primary-light": "#1F2937",
+              "text-primary-dark": "#F9FAFB",
+              "text-secondary-light": "#6B7280",
+              "text-secondary-dark": "#9CA3AF",
+              "card-yellow": "#FFE033", // Bright yellow for the balance card
+              "card-expenses": "#FCE3D6", // Pastel Peach
+              "card-income": "#E0DEFF", // Pastel Lavender
+              "accent-teal": "#00E5FF", // Keeping for the scan button as requested
+            },
+            fontFamily: {
+              display: ["Inter", "sans-serif"],
+              body: ["Inter", "sans-serif"],
+            },
+            borderRadius: {
+              DEFAULT: "1rem",
+              xl: "1.5rem",
+              "2xl": "2rem",
+              "3xl": "2.5rem",
+            },
+            boxShadow: {
+              'soft': '0 4px 20px -2px rgba(0, 0, 0, 0.05)',
+              'card': '0 10px 30px -5px rgba(0, 0, 0, 0.08)',
+              'glow': '0 0 20px rgba(0, 229, 255, 0.4)',
+            }
+          },
+        },
+      };
+    </script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .glass-yellow {
+            background: linear-gradient(135deg, #FFE033 0%, #FFD500 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .glass-yellow::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.15'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        .glass-card {
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }.scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-white min-h-screen flex justify-center items-center p-4 sm:p-8">
+<div class="w-full max-w-sm bg-[#020617] h-[844px] overflow-hidden rounded-[48px] shadow-2xl relative border-[12px] border-slate-900 box-content flex flex-col">
+<div class="w-full h-12 flex justify-between items-center px-6 z-20 flex-shrink-0">
+<span class="text-sm font-semibold">9:41</span>
+<div class="flex space-x-2">
+<span class="material-icons-round text-sm">signal_cellular_alt</span>
+<span class="material-icons-round text-sm">wifi</span>
+<span class="material-icons-round text-sm">battery_full</span>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto pt-4 pb-28 px-6 scrollbar-hide">
+<div class="flex justify-between items-center mb-6"><div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-full overflow-hidden border-2 border-accent-teal/30 p-0.5">
+<img alt="Profile" class="w-full h-full object-cover rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDiKE5W3TQulWYZ3vUkRuzs1mSCwzwdT-d7XaHAt7sJOEGzRn3bbqhXdg_sRZ-q-I-Z2Tq7P98keRc6UeV3YQvmqE1x-dGNBM2c9LlhIc0xHsW5XoUVmQ2zaLuPpAG0BRjsSLwnjZk3AD8LdTUwjS5VQALddZPhdK4sn0y1em1QnJWNq_HsvR_F-BfC7UtGj2WAdx5lYv9hUXs0q79dX7D1WF_J47qKXYGXkJ3tZK_VZHu1Ul0EPYe-GBqhU4JgpTcTKvOfUu-p9Qp6"/>
+</div>
+<div>
+<p class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Welcome back</p>
+<h1 class="text-lg font-bold text-white">Alex Morgan</h1>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="w-10 h-10 rounded-full bg-white/5 backdrop-blur-md border border-white/10 flex items-center justify-center hover:bg-white/10 transition">
+<span class="material-symbols-outlined text-slate-300" style="font-size: 20px;">notifications</span>
+</button>
+<button class="w-10 h-10 rounded-full bg-white/5 backdrop-blur-md border border-white/10 flex items-center justify-center hover:bg-white/10 transition">
+<span class="material-symbols-outlined text-slate-300" style="font-size: 20px;">menu</span>
+</button>
+</div></div>
+<div class="glass-yellow rounded-[2rem] p-6 mb-6 shadow-lg text-gray-900 relative">
+<div class="absolute inset-0 opacity-10 pointer-events-none">
+<svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 300 200">
+<path d="M0,50 Q150,150 300,50" fill="none" stroke="white" stroke-width="2"></path>
+<path d="M0,80 Q150,180 300,80" fill="none" stroke="white" stroke-width="1"></path>
+</svg>
+</div>
+<div class="flex justify-between items-start mb-2 relative z-10">
+<span class="text-sm font-medium opacity-80">Your balance</span>
+<button class="flex items-center gap-1 text-xs font-medium border border-black/10 rounded-full px-3 py-1 bg-white/20 backdrop-blur-sm hover:bg-white/30 transition">
+                    Year <span class="material-icons-round text-sm">expand_more</span>
+</button>
+</div>
+<div class="mb-6 relative z-10">
+<h2 class="text-3xl font-extrabold tracking-tight">$7,765.50</h2>
+</div>
+<div class="flex justify-between items-end relative z-10">
+<div>
+<p class="text-xs font-medium opacity-70 mb-1">Account number</p>
+<p class="text-sm font-semibold tracking-wider">**** **** **** 1160</p>
+</div>
+<div class="text-right">
+<p class="text-xs font-medium opacity-70 mb-1">Expire date</p>
+<p class="text-sm font-semibold">10/8/2030</p>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 mb-8">
+<div class="bg-white/5 backdrop-blur-xl border border-white/10 rounded-[2.5rem] p-5 relative overflow-hidden group hover:bg-white/10 transition-all">
+<div class="flex items-center gap-2 mb-3">
+<div class="w-8 h-8 rounded-xl bg-red-500/20 flex items-center justify-center text-red-400">
+<span class="material-symbols-outlined text-[18px]">account_balance_wallet</span>
+</div>
+<span class="text-xs font-semibold text-slate-300">Expenses</span>
+</div>
+<p class="text-xl font-bold text-white">-$622.00</p>
+</div>
+<div class="bg-white/5 backdrop-blur-xl border border-white/10 rounded-[2.5rem] p-5 relative overflow-hidden group hover:bg-white/10 transition-all">
+<div class="flex items-center gap-2 mb-3">
+<div class="w-8 h-8 rounded-xl bg-accent-teal/20 flex items-center justify-center text-accent-teal">
+<span class="material-symbols-outlined text-[18px]">trending_up</span>
+</div>
+<span class="text-xs font-semibold text-slate-300">Income</span>
+</div>
+<p class="text-xl font-bold text-white">+$5,500.00</p>
+</div>
+</div>
+<div class="bg-white/5 backdrop-blur-2xl border border-white/10 rounded-[3rem] p-1 shadow-2xl">
+<div class="px-5 pt-6 pb-2 flex justify-between items-center">
+<h3 class="text-lg font-bold text-gray-900 dark:text-white text-white">Recent transaction</h3>
+<button class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition"><span class="material-symbols-outlined text-slate-400 text-[18px]">search</span></button>
+</div>
+<div class="space-y-1 p-2">
+<div class="flex items-center justify-between p-3 dark:hover:bg-gray-800 rounded-2xl transition-colors hover:bg-white/5">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-yellow-50 dark:bg-yellow-900/20 flex items-center justify-center text-yellow-600 dark:text-yellow-400">
+<span class="material-symbols-outlined">savings</span>
+</div>
+<div>
+<h4 class="font-semibold text-sm text-gray-900 dark:text-white">Investments</h4>
+<p class="text-xs text-gray-500 mt-0.5">5 Aug 2025 - 10:00 AM</p>
+</div>
+</div>
+<span class="font-semibold text-sm text-gray-500">500.00</span>
+</div>
+<div class="flex items-center justify-between p-3 dark:hover:bg-gray-800 rounded-2xl transition-colors hover:bg-white/5">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-purple-50 dark:bg-purple-900/20 flex items-center justify-center text-purple-500 dark:text-purple-400">
+<span class="material-symbols-outlined">redeem</span>
+</div>
+<div>
+<h4 class="font-semibold text-sm text-gray-900 dark:text-white">Gift</h4>
+<p class="text-xs text-gray-500 mt-0.5">10 Aug 2025 - 12:00 AM</p>
+</div>
+</div>
+<span class="font-bold text-sm text-red-500">-100.00</span>
+</div>
+<div class="flex items-center justify-between p-3 dark:hover:bg-gray-800 rounded-2xl transition-colors hover:bg-white/5">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-teal-50 dark:bg-teal-900/20 flex items-center justify-center text-teal-600 dark:text-teal-400">
+<span class="material-symbols-outlined">pets</span>
+</div>
+<div>
+<h4 class="font-semibold text-sm text-gray-900 dark:text-white">Pet</h4>
+<p class="text-xs text-gray-500 mt-0.5">12 Aug 2025 - 08:00 AM</p>
+</div>
+</div>
+<span class="font-bold text-sm text-red-500">-200.00</span>
+</div>
+<div class="flex items-center justify-between p-3 dark:hover:bg-gray-800 rounded-2xl transition-colors hover:bg-white/5">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-orange-50 dark:bg-orange-900/20 flex items-center justify-center text-orange-400 dark:text-orange-400">
+<span class="material-symbols-outlined">shopping_cart</span>
+</div>
+<div>
+<h4 class="font-semibold text-sm text-gray-900 dark:text-white">Shopping</h4>
+<p class="text-xs text-gray-500 mt-0.5">15 Aug 2025 - 10:00 AM</p>
+</div>
+</div>
+<span class="font-bold text-sm text-red-500">-236.00</span>
+</div>
+<div class="flex items-center justify-between p-3 dark:hover:bg-gray-800 rounded-2xl transition-colors hover:bg-white/5">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-green-50 dark:bg-green-900/20 flex items-center justify-center text-green-500 dark:text-green-400">
+<span class="material-symbols-outlined">work</span>
+</div>
+<div>
+<h4 class="font-semibold text-sm text-gray-900 dark:text-white">Upwork Inc.</h4>
+<p class="text-xs text-gray-500 mt-0.5">20 Aug 2025 - 09:30 AM</p>
+</div>
+</div>
+<span class="font-bold text-sm text-green-500">+450.00</span>
+</div>
+</div>
+</div>
+</div>
+<div class="absolute bottom-6 left-0 right-0 flex justify-center z-40 pointer-events-none">
+<button class="bg-accent-teal text-slate-900 w-16 h-16 rounded-full flex items-center justify-center shadow-glow transform transition hover:scale-105 active:scale-95 pointer-events-auto border-4 border-slate-900">
+<span class="material-icons-round text-3xl font-bold">center_focus_strong</span>
+</button>
+</div>
+<div class="absolute bottom-0 w-full h-24 bg-slate-950/80 backdrop-blur-2xl border-t border-white/10 flex justify-around items-start pt-4 px-4 z-30 rounded-t-[2.5rem]">
+<button class="flex flex-col items-center justify-center text-accent-teal w-12 h-12">
+<span class="material-icons-round text-2xl">home</span>
+<div class="w-1 h-1 bg-accent-teal rounded-full mt-1"></div>
+</button>
+<button class="flex flex-col items-center justify-center text-slate-500 w-12 h-12 hover:text-accent-teal transition">
+<span class="material-icons-round text-2xl">pie_chart</span>
+</button>
+<div class="w-12"></div>
+<button class="flex flex-col items-center justify-center text-slate-500 w-12 h-12 hover:text-accent-teal transition">
+<span class="material-icons-round text-2xl">account_balance_wallet</span>
+</button>
+<button class="flex flex-col items-center justify-center text-slate-500 w-12 h-12 hover:text-accent-teal transition">
+<span class="material-icons-round text-2xl">person</span>
+</button>
+</div>
+</div>
+</body></html>

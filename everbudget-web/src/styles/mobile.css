@@ -1,0 +1,1040 @@
+/**
+ * EverBudget Mobile-First CSS Foundation
+ * ======================================
+ * Comprehensive mobile-first styles for budget tracking app
+ * Optimized for touch interactions, safe areas, and mobile UX
+ * 
+ * @version 1.0.0
+ * @author EverBudget Team
+ */
+
+/* =============================================================================
+   1. CSS VARIABLES FOR MOBILE
+   ============================================================================= */
+
+:root {
+  /* --------------------------------------------------------------------------
+     Safe Area Insets (for notches, home indicators, status bars)
+     -------------------------------------------------------------------------- */
+  --safe-area-top: env(safe-area-inset-top, 0px);
+  --safe-area-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-area-left: env(safe-area-inset-left, 0px);
+  --safe-area-right: env(safe-area-inset-right, 0px);
+  
+  /* Fallback values for browsers without safe-area support */
+  --safe-area-top-fallback: 20px;
+  --safe-area-bottom-fallback: 12px;
+  
+  /* Dynamic viewport units for mobile browsers */
+  --viewport-height: 100dvh;
+  --viewport-height-fallback: 100vh;
+
+  /* --------------------------------------------------------------------------
+     Touch Target Sizes
+     WCAG 2.1 recommends minimum 44x44px touch targets
+     -------------------------------------------------------------------------- */
+  --mobile-touch-target: 44px;
+  --mobile-touch-target-sm: 36px;
+  --mobile-touch-target-lg: 48px;
+  --mobile-touch-target-xl: 56px;
+  
+  /* Touch target spacing */
+  --mobile-touch-gap: 8px;
+  --mobile-touch-margin: 4px;
+
+  /* --------------------------------------------------------------------------
+     Mobile Spacing Scale
+     Optimized for mobile screen real estate
+     -------------------------------------------------------------------------- */
+  --mobile-spacing-xs: 4px;
+  --mobile-spacing-sm: 8px;
+  --mobile-spacing-md: 12px;
+  --mobile-spacing-lg: 16px;
+  --mobile-spacing-xl: 20px;
+  --mobile-spacing-2xl: 24px;
+  --mobile-spacing-3xl: 32px;
+  --mobile-spacing-4xl: 40px;
+  
+  /* Section spacing */
+  --mobile-section-gap: 24px;
+  --mobile-card-padding: 16px;
+  --mobile-list-item-padding: 12px 16px;
+
+  /* --------------------------------------------------------------------------
+     Mobile Typography Scale
+     Using fluid typography with clamp() for responsive scaling
+     -------------------------------------------------------------------------- */
+  /* Base font size - 16px minimum to prevent iOS zoom */
+  --mobile-font-base: 16px;
+  
+  /* Fluid typography scale */
+  --mobile-text-xs: clamp(10px, 2.5vw, 12px);
+  --mobile-text-sm: clamp(12px, 3vw, 14px);
+  --mobile-text-base: clamp(14px, 3.5vw, 16px);
+  --mobile-text-md: clamp(16px, 4vw, 18px);
+  --mobile-text-lg: clamp(18px, 5vw, 20px);
+  --mobile-text-xl: clamp(20px, 5.5vw, 24px);
+  --mobile-text-2xl: clamp(24px, 6vw, 28px);
+  --mobile-text-3xl: clamp(28px, 7vw, 32px);
+  
+  /* Line heights for mobile readability */
+  --mobile-leading-tight: 1.25;
+  --mobile-leading-normal: 1.5;
+  --mobile-leading-relaxed: 1.75;
+  
+  /* Font weights */
+  --mobile-font-normal: 400;
+  --mobile-font-medium: 500;
+  --mobile-font-semibold: 600;
+  --mobile-font-bold: 700;
+
+  /* --------------------------------------------------------------------------
+     Mobile Component Variables
+     -------------------------------------------------------------------------- */
+  /* Border radius */
+  --mobile-radius-sm: 4px;
+  --mobile-radius-md: 8px;
+  --mobile-radius-lg: 12px;
+  --mobile-radius-xl: 16px;
+  --mobile-radius-full: 9999px;
+  
+  /* Shadows optimized for mobile */
+  --mobile-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.1);
+  --mobile-shadow-md: 0 2px 8px rgba(0, 0, 0, 0.12);
+  --mobile-shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.15);
+  
+  /* Z-index scale */
+  --mobile-z-base: 0;
+  --mobile-z-dropdown: 100;
+  --mobile-z-sticky: 200;
+  --mobile-z-fixed: 300;
+  --mobile-z-modal-backdrop: 400;
+  --mobile-z-modal: 500;
+  --mobile-z-popover: 600;
+  --mobile-z-toast: 700;
+}
+
+/* =============================================================================
+   2. BASE MOBILE STYLES
+   ============================================================================= */
+
+/* Reset and base styles */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  /* Prevent font size adjustments on orientation change in iOS */
+  -webkit-text-size-adjust: 100%;
+  -moz-text-size-adjust: 100%;
+  -ms-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  
+  /* Smooth scrolling with momentum on iOS */
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+body {
+  /* Base mobile font settings */
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 
+               'Helvetica Neue', Arial, sans-serif;
+  font-size: var(--mobile-font-base);
+  line-height: var(--mobile-leading-normal);
+  
+  /* Prevent horizontal scroll */
+  overflow-x: hidden;
+  
+  /* Better text rendering */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  
+  /* Disable pull-to-refresh on body (enable on scrollable containers) */
+  overscroll-behavior-y: none;
+}
+
+/* =============================================================================
+   3. PREVENT ZOOM ON INPUT FOCUS (iOS)
+   ============================================================================= */
+
+/* Critical: 16px minimum font-size prevents iOS auto-zoom on focus */
+input,
+select,
+textarea,
+button {
+  font-size: var(--mobile-font-base) !important;
+}
+
+/* Specific input types that need zoom prevention */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="tel"],
+input[type="url"],
+input[type="search"],
+input[type="date"],
+input[type="datetime-local"],
+input[type="month"],
+input[type="time"],
+input[type="week"] {
+  font-size: var(--mobile-font-base) !important;
+  
+  /* Remove default iOS input styling */
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  border-radius: var(--mobile-radius-md);
+}
+
+/* Date/Time inputs need special handling */
+input[type="date"],
+input[type="datetime-local"],
+input[type="time"] {
+  min-height: var(--mobile-touch-target);
+}
+
+/* =============================================================================
+   4. TOUCH OPTIMIZATIONS
+   ============================================================================= */
+
+/* Remove tap highlight color on mobile browsers */
+* {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+
+/* Touch action manipulation for better response */
+.touch-manipulation {
+  touch-action: manipulation;
+  -ms-touch-action: manipulation;
+}
+
+/* Enable pan-y for vertical scrolling elements */
+.touch-scroll-y {
+  touch-action: pan-y;
+  -ms-touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Enable pan-x for horizontal scrolling elements */
+.touch-scroll-x {
+  touch-action: pan-x;
+  -ms-touch-action: pan-x;
+  -webkit-overflow-scrolling: touch;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* Enable both directions */
+.touch-scroll {
+  touch-action: pan-x pan-y;
+  -ms-touch-action: pan-x pan-y;
+  -webkit-overflow-scrolling: touch;
+  overflow: auto;
+}
+
+/* Disable all touch actions */
+.touch-none {
+  touch-action: none;
+  -ms-touch-action: none;
+}
+
+/* =============================================================================
+   5. TOUCH TARGET UTILITIES
+   ============================================================================= */
+
+/* Standard touch target - WCAG 2.1 compliant (44px) */
+.touch-target {
+  min-height: var(--mobile-touch-target);
+  min-width: var(--mobile-touch-target);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Small touch target (36px) - for dense UIs with caution */
+.touch-target-sm {
+  min-height: var(--mobile-touch-target-sm);
+  min-width: var(--mobile-touch-target-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Large touch target (48px) - recommended for primary actions */
+.touch-target-lg {
+  min-height: var(--mobile-touch-target-lg);
+  min-width: var(--mobile-touch-target-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Extra large touch target (56px) - for important actions */
+.touch-target-xl {
+  min-height: var(--mobile-touch-target-xl);
+  min-width: var(--mobile-touch-target-xl);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Touch target spacing */
+.touch-target-gap {
+  gap: var(--mobile-touch-gap);
+}
+
+.touch-target-margin {
+  margin: var(--mobile-touch-margin);
+}
+
+/* =============================================================================
+   6. ACTIVE STATES FOR TOUCH FEEDBACK
+   ============================================================================= */
+
+/* Default active state for all interactive elements */
+.touch-active:active,
+button:active,
+[role="button"]:active,
+a:active,
+.touch-target:active {
+  opacity: 0.7;
+  transform: scale(0.98);
+  transition: opacity 0.1s ease, transform 0.1s ease;
+}
+
+/* Softer active state for list items */
+.touch-active-soft:active,
+.list-item:active,
+.card:active {
+  background-color: rgba(0, 0, 0, 0.05);
+  transition: background-color 0.15s ease;
+}
+
+/* Button-specific active states */
+.btn:active,
+button:active,
+input[type="button"]:active,
+input[type="submit"]:active {
+  transform: translateY(1px);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Remove default button focus outline, add custom */
+button:focus,
+input:focus,
+select:focus,
+textarea:focus,
+[tabindex]:focus {
+  outline: none;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+/* =============================================================================
+   7. SAFE AREA SUPPORT (iPhone notch, home indicator)
+   ============================================================================= */
+
+/* Container with safe area padding */
+.safe-area-container {
+  padding-top: var(--safe-area-top);
+  padding-bottom: var(--safe-area-bottom);
+  padding-left: var(--safe-area-left);
+  padding-right: var(--safe-area-right);
+}
+
+/* Safe area top only */
+.safe-area-top {
+  padding-top: var(--safe-area-top);
+}
+
+/* Safe area bottom only (for home indicator) */
+.safe-area-bottom {
+  padding-bottom: var(--safe-area-bottom);
+}
+
+/* Safe area horizontal */
+.safe-area-horizontal {
+  padding-left: var(--safe-area-left);
+  padding-right: var(--safe-area-right);
+}
+
+/* Fixed header with safe area */
+.safe-area-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: var(--mobile-z-fixed);
+  padding-top: var(--safe-area-top);
+}
+
+/* Fixed bottom bar with safe area */
+.safe-area-footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: var(--mobile-z-fixed);
+  padding-bottom: var(--safe-area-bottom);
+}
+
+/* Full-height safe area container - FIXED with dynamic viewport units */
+.safe-area-full {
+  min-height: 100vh; /* Fallback */
+  min-height: 100dvh; /* Dynamic viewport height for mobile browsers - CRITICAL FIX */
+  min-height: -webkit-fill-available; /* iOS fallback */
+  padding-top: var(--safe-area-top);
+  padding-bottom: var(--safe-area-bottom);
+}
+
+/* Viewport height utility classes */
+.h-screen {
+  height: 100vh;
+  height: 100dvh; /* Dynamic viewport height */
+}
+
+.min-h-screen {
+  min-height: 100vh;
+  min-height: 100dvh; /* Dynamic viewport height */
+}
+
+/* Mobile menu overlay z-index fix */
+.mobile-menu-overlay {
+  z-index: 350; /* Above header (300) but below modal (500) */
+}
+
+/* Bottom sheet with safe area */
+.bottom-sheet {
+  padding-bottom: max(var(--mobile-spacing-lg), var(--safe-area-bottom));
+}
+
+/* Modal with safe area */
+.modal-safe-area {
+  padding-top: max(var(--mobile-spacing-lg), var(--safe-area-top));
+  padding-bottom: max(var(--mobile-spacing-lg), var(--safe-area-bottom));
+  padding-left: max(var(--mobile-spacing-lg), var(--safe-area-left));
+  padding-right: max(var(--mobile-spacing-lg), var(--safe-area-right));
+}
+
+/* =============================================================================
+   8. TEXT SELECTION CONTROL
+   ============================================================================= */
+
+/* Disable text selection on UI elements (buttons, icons, etc.) */
+.no-select,
+.btn,
+button,
+.icon,
+.nav-item,
+.tab-item,
+.touch-target {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+/* Enable text selection for content */
+.selectable,
+.content-text,
+.transaction-item,
+.note-text {
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  -ms-user-select: text;
+  user-select: text;
+}
+
+/* =============================================================================
+   9. MOBILE TYPOGRAPHY UTILITIES
+   ============================================================================= */
+
+/* Text sizes using fluid typography */
+.text-mobile-xs {
+  font-size: var(--mobile-text-xs);
+  line-height: var(--mobile-leading-tight);
+}
+
+.text-mobile-sm {
+  font-size: var(--mobile-text-sm);
+  line-height: var(--mobile-leading-normal);
+}
+
+.text-mobile-base {
+  font-size: var(--mobile-text-base);
+  line-height: var(--mobile-leading-normal);
+}
+
+.text-mobile-md {
+  font-size: var(--mobile-text-md);
+  line-height: var(--mobile-leading-normal);
+}
+
+.text-mobile-lg {
+  font-size: var(--mobile-text-lg);
+  line-height: var(--mobile-leading-normal);
+}
+
+.text-mobile-xl {
+  font-size: var(--mobile-text-xl);
+  line-height: var(--mobile-leading-tight);
+}
+
+.text-mobile-2xl {
+  font-size: var(--mobile-text-2xl);
+  line-height: var(--mobile-leading-tight);
+}
+
+.text-mobile-3xl {
+  font-size: var(--mobile-text-3xl);
+  line-height: var(--mobile-leading-tight);
+}
+
+/* Font weights */
+.font-mobile-normal { font-weight: var(--mobile-font-normal); }
+.font-mobile-medium { font-weight: var(--mobile-font-medium); }
+.font-mobile-semibold { font-weight: var(--mobile-font-semibold); }
+.font-mobile-bold { font-weight: var(--mobile-font-bold); }
+
+/* Truncation for mobile */
+.truncate-mobile {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Multi-line truncation */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* =============================================================================
+   10. SCROLLABLE CONTAINERS WITH PULL-TO-REFRESH
+   ============================================================================= */
+
+/* Enable pull-to-refresh on scrollable areas */
+.scroll-container {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  height: 100%;
+}
+
+/* Pull-to-refresh indicator container */
+.pull-to-refresh {
+  position: relative;
+  overflow-y: scroll;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: auto;
+}
+
+/* Hide scrollbar but keep functionality */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Custom scrollbar for mobile */
+.scrollbar-thin {
+  scrollbar-width: thin;
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 4px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: var(--mobile-radius-full);
+}
+
+/* Horizontal scroll container */
+.scroll-x {
+  display: flex;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.scroll-x::-webkit-scrollbar {
+  display: none;
+}
+
+.scroll-x > * {
+  scroll-snap-align: start;
+  flex-shrink: 0;
+}
+
+/* =============================================================================
+   11. MOBILE LAYOUT UTILITIES
+   ============================================================================= */
+
+/* Full viewport height with mobile considerations */
+.vh-mobile {
+  height: 100vh;
+  height: 100dvh; /* Dynamic viewport height */
+  height: -webkit-fill-available;
+}
+
+/* Mobile-safe max-width for readability */
+.max-w-readable {
+  max-width: 100%;
+}
+
+@media (min-width: 480px) {
+  .max-w-readable {
+    max-width: 480px;
+  }
+}
+
+/* Mobile container padding */
+.container-mobile {
+  width: 100%;
+  padding-left: var(--mobile-spacing-lg);
+  padding-right: var(--mobile-spacing-lg);
+}
+
+/* Compact container for dense UIs */
+.container-compact {
+  width: 100%;
+  padding-left: var(--mobile-spacing-md);
+  padding-right: var(--mobile-spacing-md);
+}
+
+/* Full-bleed sections */
+.full-bleed {
+  width: 100vw;
+  position: relative;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+}
+
+/* Sticky header behavior */
+.sticky-mobile {
+  position: sticky;
+  top: var(--safe-area-top);
+  z-index: var(--mobile-z-sticky);
+}
+
+/* =============================================================================
+   12. MOBILE FORM STYLES
+   ============================================================================= */
+
+/* Form group spacing */
+.form-group-mobile {
+  margin-bottom: var(--mobile-spacing-lg);
+}
+
+/* Mobile-friendly labels */
+.label-mobile {
+  display: block;
+  font-size: var(--mobile-text-sm);
+  font-weight: var(--mobile-font-medium);
+  margin-bottom: var(--mobile-spacing-sm);
+  color: inherit;
+}
+
+/* Input wrapper for consistent spacing */
+.input-wrapper-mobile {
+  position: relative;
+}
+
+/* Mobile input styling */
+.input-mobile {
+  width: 100%;
+  min-height: var(--mobile-touch-target);
+  padding: var(--mobile-spacing-sm) var(--mobile-spacing-md);
+  font-size: var(--mobile-font-base) !important;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  border-radius: var(--mobile-radius-md);
+  background-color: #fff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.input-mobile:focus {
+  border-color: currentColor;
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.1);
+}
+
+/* Mobile select styling */
+.select-mobile {
+  width: 100%;
+  min-height: var(--mobile-touch-target);
+  padding: var(--mobile-spacing-sm) var(--mobile-spacing-xl) var(--mobile-spacing-sm) var(--mobile-spacing-md);
+  font-size: var(--mobile-font-base) !important;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  border-radius: var(--mobile-radius-md);
+  background-color: #fff;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right var(--mobile-spacing-sm) center;
+  background-size: 20px;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}
+
+/* Mobile button styling */
+.btn-mobile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--mobile-touch-target);
+  padding: var(--mobile-spacing-sm) var(--mobile-spacing-lg);
+  font-size: var(--mobile-text-base);
+  font-weight: var(--mobile-font-medium);
+  border-radius: var(--mobile-radius-md);
+  border: none;
+  cursor: pointer;
+  transition: transform 0.1s ease, opacity 0.1s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn-mobile:active {
+  transform: scale(0.98);
+}
+
+.btn-mobile-lg {
+  min-height: var(--mobile-touch-target-lg);
+  padding: var(--mobile-spacing-md) var(--mobile-spacing-xl);
+  font-size: var(--mobile-text-md);
+}
+
+/* Full-width button for mobile */
+.btn-mobile-full {
+  width: 100%;
+}
+
+/* =============================================================================
+   13. BUDGET APP SPECIFIC COMPONENTS
+   ============================================================================= */
+
+/* Transaction list item */
+.transaction-item {
+  display: flex;
+  align-items: center;
+  padding: var(--mobile-list-item-padding);
+  min-height: var(--mobile-touch-target-lg);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  transition: background-color 0.15s ease;
+}
+
+.transaction-item:active {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+/* Budget card */
+.budget-card {
+  padding: var(--mobile-card-padding);
+  border-radius: var(--mobile-radius-lg);
+  background-color: #fff;
+  box-shadow: var(--mobile-shadow-md);
+  margin-bottom: var(--mobile-spacing-lg);
+}
+
+/* Amount display */
+.amount-display {
+  font-size: var(--mobile-text-xl);
+  font-weight: var(--mobile-font-bold);
+  font-variant-numeric: tabular-nums;
+}
+
+.amount-display-lg {
+  font-size: var(--mobile-text-3xl);
+}
+
+/* Category pill/tag */
+.category-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--mobile-spacing-xs) var(--mobile-spacing-md);
+  font-size: var(--mobile-text-sm);
+  font-weight: var(--mobile-font-medium);
+  border-radius: var(--mobile-radius-full);
+  min-height: 28px;
+}
+
+/* Floating action button (FAB) with safe area */
+.fab-mobile {
+  position: fixed;
+  right: var(--mobile-spacing-lg);
+  bottom: calc(var(--mobile-spacing-lg) + var(--safe-area-bottom));
+  width: var(--mobile-touch-target-xl);
+  height: var(--mobile-touch-target-xl);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--mobile-shadow-lg);
+  z-index: var(--mobile-z-fixed);
+}
+
+/* Bottom navigation */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  height: calc(var(--mobile-touch-target-xl) + var(--safe-area-bottom));
+  padding-bottom: var(--safe-area-bottom);
+  background-color: #fff;
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+  z-index: var(--mobile-z-fixed);
+}
+
+.bottom-nav-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--mobile-touch-target);
+  font-size: var(--mobile-text-xs);
+  gap: 2px;
+}
+
+/* =============================================================================
+   14. MODAL & OVERLAY STYLES
+   ============================================================================= */
+
+/* Modal backdrop */
+.modal-backdrop-mobile {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: var(--mobile-z-modal-backdrop);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Modal container */
+.modal-mobile {
+  position: fixed;
+  inset: 0;
+  z-index: var(--mobile-z-modal);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-top: var(--safe-area-top);
+}
+
+@media (min-width: 640px) {
+  .modal-mobile {
+    align-items: center;
+    padding: var(--mobile-spacing-lg);
+  }
+}
+
+/* Bottom sheet style modal */
+.bottom-sheet-modal {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  max-height: 90vh;
+  max-height: 90dvh;
+  border-radius: var(--mobile-radius-xl) var(--mobile-radius-xl) 0 0;
+  background-color: #fff;
+  padding-bottom: var(--safe-area-bottom);
+  z-index: var(--mobile-z-modal);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Modal handle for bottom sheet */
+.bottom-sheet-handle {
+  width: 40px;
+  height: 4px;
+  background-color: rgba(0, 0, 0, 0.3);
+  border-radius: var(--mobile-radius-full);
+  margin: var(--mobile-spacing-sm) auto;
+}
+
+/* =============================================================================
+   15. ANIMATION UTILITIES
+   ============================================================================= */
+
+/* Slide up animation for modals/bottom sheets */
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-up {
+  animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Fade in animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.2s ease-out;
+}
+
+/* Scale in animation for buttons */
+@keyframes scaleIn {
+  from {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.2s ease-out;
+}
+
+/* =============================================================================
+   16. ACCESSIBILITY IMPROVEMENTS
+   ============================================================================= */
+
+/* Respect user's motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  
+  .touch-active:active,
+  .touch-target:active {
+    transform: none;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .input-mobile,
+  .select-mobile {
+    border-width: 2px;
+  }
+  
+  .transaction-item {
+    border-bottom-width: 2px;
+  }
+}
+
+/* Dark mode support (system preference) */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --mobile-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --mobile-shadow-md: 0 2px 8px rgba(0, 0, 0, 0.4);
+    --mobile-shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.5);
+  }
+}
+
+/* =============================================================================
+   17. DEVICE-SPECIFIC FIXES
+   ============================================================================= */
+
+/* iOS specific fixes */
+@supports (-webkit-touch-callout: none) {
+  /* iOS only: prevent callout menu */
+  .no-ios-callout {
+    -webkit-touch-callout: none;
+  }
+  
+  /* iOS only: fix for 100vh issue */
+  .ios-height-fix {
+    min-height: -webkit-fill-available;
+  }
+}
+
+/* Android specific fixes */
+@supports not (-webkit-touch-callout: none) {
+  /* Android-specific adjustments if needed */
+}
+
+/* =============================================================================
+   18. UTILITY CLASSES
+   ============================================================================= */
+
+/* Visual utilities */
+.hidden-mobile {
+  display: none !important;
+}
+
+@media (min-width: 768px) {
+  .hidden-mobile {
+    display: initial !important;
+  }
+  
+  .mobile-only {
+    display: none !important;
+  }
+}
+
+/* Prevent callout/copy on specific elements */
+.no-callout {
+  -webkit-touch-callout: none;
+}
+
+/* GPU acceleration for smooth animations */
+.gpu-accelerated {
+  transform: translateZ(0);
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+/* Prevent content from being obscured by fixed bottom nav */
+.pb-safe-nav {
+  padding-bottom: calc(var(--mobile-touch-target-xl) + var(--safe-area-bottom) + var(--mobile-spacing-lg));
+}
+
+/* Status bar height fallback for non-notch devices */
+.pt-status-bar {
+  padding-top: max(var(--safe-area-top), var(--safe-area-top-fallback));
+}

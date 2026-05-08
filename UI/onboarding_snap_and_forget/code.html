@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SpendWise AI - Onboarding</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#00E0C6", // Electric Teal
+              "primary-dark": "#00B29D", // Darker shade for interactions
+              "background-light": "#FFFFFF", // Clean White
+              "background-dark": "#0F172A", // Navy Blue (Slate 900)
+              "surface-light": "#F8FAFC", // Very light grey for light mode cards
+              "surface-dark": "#1E293B", // Slate 800 for dark mode cards
+              "text-main-light": "#1E293B",
+              "text-main-dark": "#F1F5F9",
+              "text-muted-light": "#64748B",
+              "text-muted-dark": "#94A3B8",
+            },
+            fontFamily: {
+              display: ["'Plus Jakarta Sans'", "sans-serif"],
+              sans: ["'Plus Jakarta Sans'", "sans-serif"],
+            },
+            borderRadius: {
+              DEFAULT: "1rem",
+              'xl': "1.5rem",
+              '2xl': "2rem",
+              '3xl': "2.5rem",
+            },
+            boxShadow: {
+                'glow': '0 0 20px -5px rgba(0, 224, 198, 0.5)',
+            }
+          },
+        },
+      };
+    </script>
+<style>body {
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }.illustration-gradient {
+            background: linear-gradient(135deg, rgba(0,224,198,0.1) 0%, rgba(15,23,42,0.05) 100%);
+        }
+        .dark .illustration-gradient {
+            background: linear-gradient(135deg, rgba(0,224,198,0.15) 0%, rgba(30,41,59,0.3) 100%);
+        }@keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-text-main-light dark:text-text-main-dark font-sans h-screen flex flex-col justify-between overflow-hidden antialiased">
+<div class="px-6 py-4 flex justify-between items-center text-sm font-semibold z-20">
+<span class="text-text-main-light dark:text-text-main-dark">9:41</span>
+<div class="flex gap-1.5 items-center">
+<span class="material-icons-round text-base">signal_cellular_alt</span>
+<span class="material-icons-round text-base">wifi</span>
+<span class="material-icons-round text-base">battery_full</span>
+</div>
+</div>
+<main class="flex-1 flex flex-col items-center px-6 relative">
+<div class="w-full flex justify-end mt-2 mb-4">
+<button class="text-text-muted-light dark:text-text-muted-dark font-medium text-sm hover:text-primary transition-colors">
+                Skip
+            </button>
+</div>
+<div class="w-full flex-1 flex items-center justify-center relative my-4">
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-primary/20 rounded-full blur-3xl dark:bg-primary/10"></div>
+<div class="relative w-full max-w-[320px] aspect-[4/5] animate-float">
+<img alt="3D abstract illustration of a smartphone scanning a receipt converting to digital blocks" class="w-full h-full object-cover rounded-3xl shadow-2xl dark:shadow-black/50 mask-image-gradient" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-M1eR6xaoEhTlhinfkAnFNAeXt__8iIex5hJy9Cpfs4oQh0Qhaoh0nXwilmIZrLTv_b3wfYqJy9DZxa60xmahnv-yU2GedQrslynoy4HPUGlx4gopXJ1qEV_XxSEz8CBTISxKrh5KY2hphZrlbfdLaHOWhIwVe8uSb3tHrjqtrtv-6Mt6BikXi7nxTOhPBhNZPqwD-hQdTf8e6TdKhBwwHFgHVEEHnczdYtA4tF_7Fg2rfAxpcWst8RToONofERACn5oH9Wz-mmR8" style="clip-path: url(#blob-shape); border-radius: 40px;"/>
+<div class="absolute top-10 -right-4 bg-white dark:bg-surface-dark p-3 rounded-2xl shadow-lg border border-gray-100 dark:border-gray-700 flex items-center gap-3 animate-pulse">
+<div class="w-8 h-8 rounded-full bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center text-blue-600 dark:text-blue-400">
+<span class="material-icons-round text-lg">receipt_long</span>
+</div>
+<div class="flex flex-col">
+<div class="h-2 w-16 bg-gray-200 dark:bg-gray-600 rounded mb-1"></div>
+<div class="h-2 w-10 bg-gray-200 dark:bg-gray-600 rounded"></div>
+</div>
+</div>
+<div class="absolute bottom-12 -left-4 bg-white dark:bg-surface-dark p-3 rounded-2xl shadow-lg border border-gray-100 dark:border-gray-700 flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center text-primary-dark dark:text-primary">
+<span class="material-icons-round text-lg">auto_graph</span>
+</div>
+<div>
+<span class="text-xs font-bold text-text-main-light dark:text-text-main-dark">Analyzing...</span>
+</div>
+</div>
+</div>
+</div>
+<div class="w-full text-center mt-6 mb-8 z-10">
+<h1 class="text-4xl font-extrabold text-text-main-light dark:text-text-main-dark mb-4 tracking-tight leading-tight">
+                Snap &amp; <br/> <span class="text-primary">Forget</span>
+</h1>
+<p class="text-text-muted-light dark:text-text-muted-dark text-lg leading-relaxed max-w-xs mx-auto">
+                No more manual entry. Point your camera at any receipt and let our AI handle the math instantly.
+            </p>
+</div>
+<div class="flex gap-2 mb-8">
+<div class="w-2 h-2 rounded-full bg-gray-300 dark:bg-gray-700"></div>
+<div class="w-8 h-2 rounded-full bg-primary shadow-glow"></div>
+<div class="w-2 h-2 rounded-full bg-gray-300 dark:bg-gray-700"></div>
+</div>
+</main>
+<footer class="px-6 pb-10 pt-4 w-full bg-background-light dark:bg-background-dark relative z-20">
+<button class="w-full py-4 bg-primary text-background-dark font-bold text-lg rounded-2xl shadow-glow active:scale-[0.98] transition-transform flex items-center justify-center gap-2 group">
+            Next Step
+            <span class="material-icons-round group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+<p class="text-center mt-6 text-xs text-text-muted-light dark:text-text-muted-dark font-medium">
+            Variant 2 of 18
+        </p>
+</footer>
+<button class="fixed top-20 right-4 p-2 bg-gray-200 dark:bg-gray-800 rounded-full shadow-lg z-50 opacity-50 hover:opacity-100 transition-opacity" onclick="document.documentElement.classList.toggle('dark')">
+<span class="material-icons-round text-gray-800 dark:text-white text-xl block dark:hidden">dark_mode</span>
+<span class="material-icons-round text-gray-800 dark:text-white text-xl hidden dark:block">light_mode</span>
+</button>
+
+</body></html>

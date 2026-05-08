@@ -1,0 +1,213 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // ============================================
+    // DEFAULT DENY ALL - Security First Principle
+    // ============================================
+    match /{document=**} {
+      allow read, write: if false;
+    }
+    
+    // ============================================
+    // HELPER FUNCTIONS
+    // ============================================
+    
+    // Authentication check
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    // Ownership verification
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+    
+    // String validation helpers
+    function isValidString(value, minLen, maxLen) {
+      return value is string && 
+             value.size() >= minLen && 
+             value.size() <= maxLen;
+    }
+    
+    // Number validation helpers
+    function isValidNumber(value, min, max) {
+      return value is number && value >= min && value <= max;
+    }
+    
+    // Timestamp validation (must be positive number, not in future by more than 1 day)
+    function isValidTimestamp(value) {
+      return value is number && 
+             value > 0 && 
+             value <= request.time.toMillis() + 86400000;
+    }
+    
+    // Color hex code validation
+    function isValidColor(value) {
+      return value is string && 
+             value.matches('^#[0-9A-Fa-f]{6}$');
+    }
+    
+    // Email validation
+    function isValidEmail(value) {
+      return value is string && 
+             value.size() >= 5 && 
+             value.size() <= 254 &&
+             value.matches('^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$');
+    }
+    
+    // ============================================
+    // TRANSACTION VALIDATION
+    // ============================================
+    function isValidTransaction(data) {
+      // Required fields must be present
+      return data.keys().hasAll(['userId', 'amount', 'type', 'date']) &&
+             // Only allowed fields (prevents prototype pollution)
+             data.keys().hasOnly(['userId', 'amount', 'type', 'date', 'categoryId', 
+                                  'description', 'note', 'source', 'createdAt', 'updatedAt']) &&
+             // User ownership
+             isOwner(data.userId) &&
+             // Amount validation: positive number, max 1 billion
+             isValidNumber(data.amount, 0.01, 1000000000) &&
+             // Type must be income or expense
+             data.type in ['income', 'expense'] &&
+             // Valid timestamp
+             isValidTimestamp(data.date) &&
+             // Optional categoryId: must be string if present
+             (!data.keys().contains('categoryId') || data.categoryId is string) &&
+             // Optional description: max 500 chars, no HTML-like content
+             (!data.keys().contains('description') || 
+              (isValidString(data.description, 0, 500) && 
+               !data.description.matches('[<>]'))) &&
+             // Optional note: max 1000 chars, no HTML-like content
+             (!data.keys().contains('note') || 
+              (isValidString(data.note, 0, 1000) && 
+               !data.note.matches('[<>]'))) &&
+             // Optional source: must be from allowed values
+             (!data.keys().contains('source') || 
+              data.source in ['manual', 'import', 'recurring']);
+    }
+    
+    // ============================================
+    // CATEGORY VALIDATION
+    // ============================================
+    function isValidCategory(data) {
+      return data.keys().hasAll(['userId', 'name', 'type']) &&
+             data.keys().hasOnly(['userId', 'name', 'icon', 'color', 'type', 
+                                  'isDefault', 'sortOrder', 'createdAt']) &&
+             // User ownership
+             isOwner(data.userId) &&
+             // Name: 1-50 chars, no HTML
+             isValidString(data.name, 1, 50) &&
+             !data.name.matches('[<>]') &&
+             // Type must be income or expense
+             data.type in ['income', 'expense'] &&
+             // Optional icon: max 10 chars
+             (!data.keys().contains('icon') || isValidString(data.icon, 0, 10)) &&
+             // Optional color: valid hex color
+             (!data.keys().contains('color') || isValidColor(data.color)) &&
+             // Optional isDefault: must be boolean
+             (!data.keys().contains('isDefault') || data.isDefault is bool) &&
+             // Optional sortOrder: number between 0 and 1000
+             (!data.keys().contains('sortOrder') || isValidNumber(data.sortOrder, 0, 1000));
+    }
+    
+    // ============================================
+    // PROFILE VALIDATION
+    // ============================================
+    function isValidProfile(data) {
+      return data.keys().hasAll(['name', 'email']) &&
+             data.keys().hasOnly(['name', 'email', 'avatar', 'currency', 'createdAt']) &&
+             // Name: 1-100 chars
+             isValidString(data.name, 1, 100) &&
+             !data.name.matches('[<>]') &&
+             // Valid email format
+             isValidEmail(data.email) &&
+             // Optional avatar: URL max 500 chars
+             (!data.keys().contains('avatar') || 
+              (data.avatar is string && data.avatar.size() <= 500)) &&
+             // Optional currency: valid currency code
+             (!data.keys().contains('currency') || 
+              (isValidString(data.currency, 3, 3) && 
+               data.currency.matches('^[A-Z]{3}$')));
+    }
+    
+    // ============================================
+    // BUDGET VALIDATION
+    // ============================================
+    function isValidBudget(data) {
+      return data.keys().hasAll(['userId', 'amount', 'period', 'startDate']) &&
+             data.keys().hasOnly(['userId', 'amount', 'period', 'startDate', 'endDate',
+                                  'alertThreshold', 'isActive', 'categoryId', 'createdAt', 'updatedAt']) &&
+             // User ownership
+             isOwner(data.userId) &&
+             // Amount validation
+             isValidNumber(data.amount, 0.01, 1000000000) &&
+             // Period must be valid
+             data.period in ['weekly', 'monthly', 'yearly'] &&
+             // Valid start date
+             isValidTimestamp(data.startDate) &&
+             // Optional end date
+             (!data.keys().contains('endDate') || 
+              data.endDate == null || 
+              isValidTimestamp(data.endDate)) &&
+             // Optional alert threshold: percentage 1-100
+             (!data.keys().contains('alertThreshold') || 
+              isValidNumber(data.alertThreshold, 1, 100)) &&
+             // Optional isActive: must be boolean
+             (!data.keys().contains('isActive') || data.isActive is bool) &&
+             // Optional categoryId
+             (!data.keys().contains('categoryId') || data.categoryId is string);
+    }
+    
+    // ============================================
+    // COLLECTION RULES
+    // ============================================
+    
+    // Profiles collection
+    match /profiles/{userId} {
+      allow read: if isOwner(userId);
+      allow create: if isOwner(userId) && isValidProfile(request.resource.data);
+      allow update: if isOwner(userId) && 
+                      isValidProfile(request.resource.data) &&
+                      request.resource.data.email == resource.data.email;
+      allow delete: if isOwner(userId);
+    }
+    
+    // Transactions collection
+    match /transactions/{transactionId} {
+      allow read: if isAuthenticated() && resource.data.userId == request.auth.uid;
+      allow create: if isAuthenticated() && isValidTransaction(request.resource.data);
+      allow update: if isAuthenticated() && 
+                      resource.data.userId == request.auth.uid && 
+                      isValidTransaction(request.resource.data) &&
+                      request.resource.data.userId == resource.data.userId;
+      allow delete: if isAuthenticated() && resource.data.userId == request.auth.uid;
+    }
+    
+    // Categories collection
+    match /categories/{categoryId} {
+      allow read: if isAuthenticated() && resource.data.userId == request.auth.uid;
+      allow create: if isAuthenticated() && isValidCategory(request.resource.data);
+      allow update: if isAuthenticated() && 
+                      resource.data.userId == request.auth.uid && 
+                      isValidCategory(request.resource.data) &&
+                      request.resource.data.userId == resource.data.userId &&
+                      (!resource.data.isDefault || request.resource.data.type == resource.data.type);
+      allow delete: if isAuthenticated() && 
+                      resource.data.userId == request.auth.uid &&
+                      !resource.data.isDefault;
+    }
+    
+    // Budgets collection
+    match /budgets/{budgetId} {
+      allow read: if isAuthenticated() && resource.data.userId == request.auth.uid;
+      allow create: if isAuthenticated() && isValidBudget(request.resource.data);
+      allow update: if isAuthenticated() && 
+                      resource.data.userId == request.auth.uid && 
+                      isValidBudget(request.resource.data) &&
+                      request.resource.data.userId == resource.data.userId;
+      allow delete: if isAuthenticated() && resource.data.userId == request.auth.uid;
+    }
+  }
+}

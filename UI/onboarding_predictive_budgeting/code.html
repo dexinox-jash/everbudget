@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SpendWise AI - Predictive Budgeting Onboarding</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#FF6B6B", // Coral as requested
+                        "background-light": "#F9FAFB",
+                        "background-dark": "#111827",
+                        "card-light": "#FFFFFF",
+                        "card-dark": "#1F2937",
+                    },
+                    fontFamily: {
+                        display: ["Inter", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "1rem",
+                    },
+                },
+            },
+        };
+    </script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet"/>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }.glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        .dark .glass-card {
+            background: rgba(31, 41, 55, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }.blob {
+            position: absolute;
+            filter: blur(50px);
+            z-index: -1;
+            opacity: 0.6;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-gray-900 dark:text-gray-100 h-screen flex flex-col overflow-hidden relative selection:bg-primary selection:text-white">
+<div class="blob bg-primary w-64 h-64 rounded-full top-[-50px] left-[-50px] opacity-20 dark:opacity-10 mix-blend-multiply dark:mix-blend-lighten animate-pulse"></div>
+<div class="blob bg-purple-400 w-80 h-80 rounded-full bottom-[-100px] right-[-50px] opacity-20 dark:opacity-10 mix-blend-multiply dark:mix-blend-lighten"></div>
+<div class="flex justify-between items-center px-6 py-3 text-sm font-medium z-10">
+<span class="dark:text-white">9:41</span>
+<div class="flex space-x-2 items-center">
+<span class="material-icons-outlined text-sm dark:text-white">signal_cellular_alt</span>
+<span class="material-icons-outlined text-sm dark:text-white">wifi</span>
+<span class="material-icons-outlined text-sm dark:text-white">battery_full</span>
+</div>
+</div>
+<div class="flex justify-end px-6 pt-2 z-10">
+<button class="text-gray-500 dark:text-gray-400 text-sm font-medium hover:text-primary transition-colors">Skip</button>
+</div>
+<main class="flex-1 flex flex-col justify-center px-6 relative z-10">
+<div class="relative w-full aspect-square max-h-[400px] mb-8 mx-auto">
+<div class="glass-card absolute inset-4 rounded-3xl shadow-xl flex flex-col p-6 dark:shadow-black/50 overflow-hidden transform transition hover:scale-[1.02] duration-500">
+<div class="flex justify-between items-center mb-6">
+<div>
+<p class="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wider font-semibold">Spending Forecast</p>
+<h3 class="text-xl font-bold dark:text-white">$2,450<span class="text-sm font-normal text-gray-400">/mo</span></h3>
+</div>
+<div class="bg-primary/10 dark:bg-primary/20 p-2 rounded-full">
+<span class="material-icons-outlined text-primary">insights</span>
+</div>
+</div>
+<div class="flex-1 flex items-end justify-between gap-2 relative">
+<div class="absolute inset-0 flex flex-col justify-between pointer-events-none opacity-10">
+<div class="border-b border-gray-500 w-full h-full"></div>
+<div class="border-b border-gray-500 w-full h-full"></div>
+<div class="border-b border-gray-500 w-full h-full"></div>
+</div>
+<div class="w-1/6 bg-gray-300 dark:bg-gray-600 rounded-t-lg h-[40%]"></div>
+<div class="w-1/6 bg-gray-300 dark:bg-gray-600 rounded-t-lg h-[55%]"></div>
+<div class="w-1/6 bg-gray-300 dark:bg-gray-600 rounded-t-lg h-[35%]"></div>
+<div class="w-1/6 bg-gray-800 dark:bg-gray-400 rounded-t-lg h-[65%] shadow-lg"></div> 
+<div class="w-1/6 border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-t-lg h-[75%] relative group">
+<div class="absolute -top-10 left-1/2 transform -translate-x-1/2 bg-gray-800 text-white text-[10px] py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity">
+                            Projected
+                        </div>
+</div>
+<div class="w-1/6 border-2 border-dashed border-primary/50 bg-primary/5 rounded-t-lg h-[90%] relative">
+<div class="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-white dark:bg-gray-800 rounded-full p-0.5 shadow-md">
+<span class="material-icons-outlined text-primary text-[14px] block">warning</span>
+</div>
+</div>
+</div>
+<div class="mt-6 flex items-center bg-red-50 dark:bg-red-900/20 border border-red-100 dark:border-red-800/30 rounded-xl p-3">
+<span class="material-icons-outlined text-primary mr-3 text-lg">notifications_active</span>
+<div class="flex-1">
+<p class="text-xs font-semibold text-gray-800 dark:text-gray-200">Alert: Potential Overspend</p>
+<p class="text-[10px] text-gray-500 dark:text-gray-400">Predicted to exceed dining budget by 15%.</p>
+</div>
+</div>
+</div>
+<div class="absolute top-0 right-0 w-16 h-16 bg-gradient-to-br from-blue-400 to-purple-500 rounded-2xl rotate-12 -z-10 opacity-60 blur-sm"></div>
+<div class="absolute bottom-10 left-0 w-12 h-12 bg-primary rounded-full -z-10 opacity-40 blur-sm"></div>
+</div>
+<div class="mt-4 text-center">
+<h1 class="text-3xl font-bold mb-4 font-display text-gray-900 dark:text-white tracking-tight">
+                Predictive Budgeting
+            </h1>
+<p class="text-gray-500 dark:text-gray-400 text-base leading-relaxed px-4">
+                Our AI analyzes your spending habits to forecast future expenses. Spot potential overspending before it happens with smart, coral-colored alerts.
+            </p>
+</div>
+<div class="flex justify-center mt-8 space-x-2">
+<div class="w-2 h-2 rounded-full bg-gray-300 dark:bg-gray-600"></div>
+<div class="w-8 h-2 rounded-full bg-primary transition-all duration-300"></div> 
+<div class="w-2 h-2 rounded-full bg-gray-300 dark:bg-gray-600"></div>
+<div class="w-2 h-2 rounded-full bg-gray-300 dark:bg-gray-600"></div>
+</div>
+</main>
+<footer class="p-6 pb-10 z-10">
+<button class="w-full bg-gray-900 dark:bg-white text-white dark:text-gray-900 py-4 rounded-2xl font-semibold shadow-lg shadow-gray-300 dark:shadow-none hover:shadow-xl hover:scale-[1.01] transition-all flex justify-center items-center group">
+            Continue
+            <span class="material-icons-outlined ml-2 text-lg group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</footer>
+
+</body></html>

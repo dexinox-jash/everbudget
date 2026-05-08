@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Transaction Detail - SpendWise AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ec5b13",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#221610",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen">
+<div class="relative flex min-h-screen w-full max-w-md mx-auto flex-col bg-background-light dark:bg-background-dark shadow-2xl overflow-x-hidden">
+<!-- Header -->
+<div class="sticky top-0 z-20 flex items-center glass p-4 justify-between border-b border-slate-200 dark:border-slate-800">
+<div class="flex items-center gap-3">
+<button class="flex size-10 items-center justify-center rounded-full hover:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined text-slate-900 dark:text-slate-100">arrow_back</span>
+</button>
+<h2 class="text-lg font-bold leading-tight tracking-tight">Transaction Detail</h2>
+</div>
+<div class="flex gap-2">
+<button class="flex size-10 items-center justify-center rounded-full hover:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined text-slate-900 dark:text-slate-100">share</span>
+</button>
+</div>
+</div>
+<div class="flex-1 pb-24">
+<!-- Hero Card / Receipt View -->
+<div class="p-4">
+<div class="relative overflow-hidden rounded-xl bg-gradient-to-br from-primary/20 to-primary/5 p-6 shadow-sm border border-primary/10">
+<div class="flex justify-between items-start mb-6">
+<div>
+<p class="text-xs font-semibold uppercase tracking-wider text-primary mb-1">Grocery &amp; Dining</p>
+<h3 class="text-2xl font-bold">Whole Foods Market</h3>
+<p class="text-slate-500 dark:text-slate-400 text-sm">Oct 24, 2023 • 4:20 PM</p>
+</div>
+<div class="text-right">
+<p class="text-2xl font-bold text-primary">$84.50</p>
+<span class="inline-flex items-center rounded-full bg-green-100 dark:bg-green-900/30 px-2 py-0.5 text-xs font-medium text-green-700 dark:text-green-300">
+                                Approved
+                            </span>
+</div>
+</div>
+<!-- Receipt Glassmorphism View -->
+<div class="glass rounded-xl p-4 shadow-xl border border-white/50 relative group cursor-pointer">
+<div class="flex items-center justify-between mb-3">
+<span class="text-xs font-bold text-slate-400">DIGITAL RECEIPT</span>
+<span class="material-symbols-outlined text-sm text-slate-400">fullscreen</span>
+</div>
+<div class="space-y-2 mb-4">
+<div class="flex justify-between text-sm">
+<span class="text-slate-600 dark:text-slate-300">Organic Avocados (3x)</span>
+<span class="font-medium">$5.97</span>
+</div>
+<div class="flex justify-between text-sm">
+<span class="text-slate-600 dark:text-slate-300">Wild Caught Salmon</span>
+<span class="font-medium">$24.30</span>
+</div>
+<div class="flex justify-between text-sm border-t border-slate-200/50 pt-2">
+<span class="font-bold">Total Amount</span>
+<span class="font-bold text-primary">$84.50</span>
+</div>
+</div>
+<div class="flex justify-center">
+<button class="bg-primary text-white px-4 py-2 rounded-lg text-sm font-semibold shadow-lg shadow-primary/20 hover:scale-105 transition-transform">
+                                View Full Image
+                            </button>
+</div>
+</div>
+</div>
+</div>
+<!-- AI Insights Section -->
+<div class="px-4 py-2">
+<div class="bg-white dark:bg-slate-900/50 rounded-xl p-4 border border-slate-100 dark:border-slate-800 shadow-sm">
+<div class="flex items-center gap-2 mb-3">
+<span class="material-symbols-outlined text-primary">psychology</span>
+<h4 class="font-bold text-sm uppercase tracking-wide">SpendWise AI Insight</h4>
+</div>
+<p class="text-sm text-slate-600 dark:text-slate-300 mb-4 leading-relaxed">
+                        You've spent <span class="font-bold text-primary">12% less</span> on groceries this week compared to your average. Great job staying under budget!
+                    </p>
+<div class="border-t border-slate-100 dark:border-slate-800 pt-3">
+<p class="text-xs font-bold text-slate-400 mb-3 uppercase">Frequently bought together</p>
+<div class="flex gap-3 overflow-x-auto pb-2 scrollbar-hide">
+<div class="flex-shrink-0 flex items-center gap-2 glass px-3 py-2 rounded-full border border-primary/20">
+<span class="material-symbols-outlined text-primary text-lg">local_cafe</span>
+<span class="text-xs font-medium">Oat Milk</span>
+</div>
+<div class="flex-shrink-0 flex items-center gap-2 glass px-3 py-2 rounded-full border border-primary/20">
+<span class="material-symbols-outlined text-primary text-lg">bakery_dining</span>
+<span class="text-xs font-medium">Sourdough</span>
+</div>
+<div class="flex-shrink-0 flex items-center gap-2 glass px-3 py-2 rounded-full border border-primary/20">
+<span class="material-symbols-outlined text-primary text-lg">energy_savings_leaf</span>
+<span class="text-xs font-medium">Kale Chips</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Location Map -->
+<div class="px-4 pt-4">
+<h3 class="text-sm font-bold uppercase tracking-wider text-slate-500 mb-3 ml-1">Purchase Location</h3>
+<div class="relative h-48 w-full overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="absolute inset-0 bg-slate-200 dark:bg-slate-800 bg-cover bg-center" data-alt="Map showing Whole Foods Market location in Austin" data-location="Austin, Texas" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBWZD_srRQiR5J5XN8Eo4MV9O784kvLWiKTFKdWWEB5tcJavEvk4xZNIgTlUybB5d7ns5OJ-KNNNN8zB-k2Uxra9VgZRW0a9cGhj-3xDbI2YZ2-Q2JZNhbre6cbU7GcYj-fNzAO0GnxFTwx_M0-eDvxdWzV8AETNakB5mtmNWbl3tgewyT7scQyx4m9ARqIWLYbY-lA8straObM3ZDDnlZdKanFtTESV-IIC8d75xKrIP3iCWfv6qE_ycM4PIW-JHW74g0gGT24d862");'>
+</div>
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="flex flex-col items-center">
+<span class="material-symbols-outlined text-primary text-4xl drop-shadow-lg">location_on</span>
+<div class="glass px-3 py-1 rounded-full text-xs font-bold mt-1 shadow-md">6th &amp; Lamar Blvd</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Related Transactions -->
+<div class="px-4 pt-6">
+<div class="flex items-center justify-between mb-3 px-1">
+<h3 class="text-sm font-bold uppercase tracking-wider text-slate-500">Related Activity</h3>
+<a class="text-xs font-bold text-primary" href="#">See all</a>
+</div>
+<div class="space-y-3">
+<div class="flex items-center gap-3 p-3 glass rounded-xl border border-slate-200 dark:border-slate-800/50">
+<div class="size-10 rounded-full bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">shopping_basket</span>
+</div>
+<div class="flex-1">
+<p class="text-sm font-bold">Whole Foods Market</p>
+<p class="text-xs text-slate-500">Oct 17, 2023</p>
+</div>
+<p class="text-sm font-bold">$112.40</p>
+</div>
+<div class="flex items-center gap-3 p-3 glass rounded-xl border border-slate-200 dark:border-slate-800/50">
+<div class="size-10 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
+<span class="material-symbols-outlined text-slate-400">local_gas_station</span>
+</div>
+<div class="flex-1">
+<p class="text-sm font-bold">Shell Gasoline</p>
+<p class="text-xs text-slate-500">Yesterday, 9:00 AM</p>
+</div>
+<p class="text-sm font-bold">$45.00</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Navigation -->
+<div class="fixed bottom-0 left-0 right-0 max-w-md mx-auto z-30">
+<div class="flex gap-2 border-t border-slate-200 dark:border-slate-800 glass px-4 pb-6 pt-2">
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-slate-400" href="#">
+<div class="flex h-8 items-center justify-center">
+<span class="material-symbols-outlined">home</span>
+</div>
+<p class="text-xs font-medium leading-normal tracking-tight">Home</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-primary" href="#">
+<div class="flex h-8 items-center justify-center">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">analytics</span>
+</div>
+<p class="text-xs font-medium leading-normal tracking-tight">Analysis</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-slate-400" href="#">
+<div class="flex h-8 items-center justify-center">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+</div>
+<p class="text-xs font-medium leading-normal tracking-tight">Budget</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-slate-400" href="#">
+<div class="flex h-8 items-center justify-center">
+<span class="material-symbols-outlined">credit_card</span>
+</div>
+<p class="text-xs font-medium leading-normal tracking-tight">Cards</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-slate-400" href="#">
+<div class="flex h-8 items-center justify-center">
+<span class="material-symbols-outlined">person</span>
+</div>
+<p class="text-xs font-medium leading-normal tracking-tight">Profile</p>
+</a>
+</div>
+</div>
+</div>
+</body></html>
